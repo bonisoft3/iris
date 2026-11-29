@@ -208,7 +208,7 @@
     {"path":"acceptance.md","sha256":"29aad532469e51d7bcd00673e66dc58af2cb34009090388ccdb1da66cc3755ce","derived":false},
     {"path":".pronto/cel.json","sha256":"33e03a7a98b240535d824d48fd14003471f7b47dd260e100672d0cf1d59b272d","derived":true},
     {"path":"program_cel.cue","sha256":"6db8a900db06562c3d70849db49cf9ee07aab925fbeb2b156ba364b8e7398585","derived":true},
-    {"path":"program_derived.cue","sha256":"14467e283bc8404b3b0e3556d5a2ee4dfd3fcff6d64071110b1c77837789e7a8","derived":true},
+    {"path":"program_derived.cue","sha256":"43fcf9b3458ffb5398e7258e0d26ffb80ccc7ef95445dfbceb274b49e7707774","derived":true},
     {"path":"effects/classify-waste.js","sha256":"159fff360c434dfac3d79363f43443e8c1b67f9bddde2f01c08f03b93024f061","derived":false},
     {"path":"shell/screens/about.css","sha256":"10bddb48e2829c89f1bf4b6e06fb50010a8c2b67e5ec92f05a760fc2130c1719","derived":false},
     {"path":"shell/screens/camera.css","sha256":"6c3fde10f7c846626363771ab547a7c2725a2b2c37e124db69b505f640615170","derived":false},
