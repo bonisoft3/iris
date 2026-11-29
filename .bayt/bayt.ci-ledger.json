@@ -486,11 +486,11 @@
         "./.bayt/compose.ci-ledger.yaml",
         "./.bayt/compose.check-ledger.yaml",
         "./.bayt/compose.caddy.yaml",
+        "./.bayt/compose.airlock.yaml",
         "./.bayt/compose.served.yaml",
         "./.bayt/compose.served-release.yaml",
         "./.bayt/compose.database.yaml",
         "./.bayt/compose.migrate.yaml",
-        "./.bayt/compose.airlock.yaml",
         "./.bayt/compose.airlock-mesh.yaml",
         "./.bayt/compose.airlock-upgrade.yaml",
         "./.bayt/compose.auth.yaml",
@@ -534,11 +534,11 @@
         "./.bayt/compose.ci-ledger.yaml",
         "./.bayt/compose.check-ledger.yaml",
         "./.bayt/compose.caddy.yaml",
+        "./.bayt/compose.airlock.yaml",
         "./.bayt/compose.served.yaml",
         "./.bayt/compose.served-release.yaml",
         "./.bayt/compose.database.yaml",
         "./.bayt/compose.migrate.yaml",
-        "./.bayt/compose.airlock.yaml",
         "./.bayt/compose.airlock-mesh.yaml",
         "./.bayt/compose.airlock-upgrade.yaml",
         "./.bayt/compose.auth.yaml",
@@ -566,33 +566,33 @@
     "check-ledger_srcs",
     "check-ledger_bayt",
     "caddy_srcs",
+    "airlock_srcs",
     "served_srcs",
     "served-release_srcs",
     "database_srcs",
     "migrate_srcs",
-    "airlock_srcs",
     "airlock-mesh_srcs"
   ],
   "sameProjectDeps": [
     "check-ledger_srcs",
     "check-ledger_bayt",
     "caddy_srcs",
+    "airlock_srcs",
     "served_srcs",
     "served-release_srcs",
     "database_srcs",
     "migrate_srcs",
-    "airlock_srcs",
     "airlock-mesh_srcs"
   ],
   "transitiveDeps": [
     "check-ledger_srcs",
     "check-ledger_bayt",
     "caddy_srcs",
+    "airlock_srcs",
     "served_srcs",
     "served-release_srcs",
     "database_srcs",
     "migrate_srcs",
-    "airlock_srcs",
     "airlock-mesh_srcs",
     "setup_srcs"
   ],
@@ -601,11 +601,11 @@
     "./.bayt/compose.ci-ledger.yaml",
     "./.bayt/compose.check-ledger.yaml",
     "./.bayt/compose.caddy.yaml",
+    "./.bayt/compose.airlock.yaml",
     "./.bayt/compose.served.yaml",
     "./.bayt/compose.served-release.yaml",
     "./.bayt/compose.database.yaml",
     "./.bayt/compose.migrate.yaml",
-    "./.bayt/compose.airlock.yaml",
     "./.bayt/compose.airlock-mesh.yaml",
     "./.bayt/compose.airlock-upgrade.yaml",
     "./.bayt/compose.auth.yaml",
@@ -662,6 +662,18 @@
       "outs": {
         "globs": [
           "docker/Caddyfile"
+        ],
+        "exclude": []
+      }
+    },
+    {
+      "name": "airlock_srcs",
+      "project": "iris",
+      "dir": ".",
+      "outs": {
+        "globs": [
+          "services/airlock/effects.json",
+          "effects/classify-waste.js"
         ],
         "exclude": []
       }
@@ -965,18 +977,6 @@
         "globs": [
           "services/database/pgroll/20261114_ugc_translation.json",
           "services/database/pgroll/20261122_machines.json"
-        ],
-        "exclude": []
-      }
-    },
-    {
-      "name": "airlock_srcs",
-      "project": "iris",
-      "dir": ".",
-      "outs": {
-        "globs": [
-          "services/airlock/effects.json",
-          "effects/classify-waste.js"
         ],
         "exclude": []
       }

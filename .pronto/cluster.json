@@ -2,6 +2,9 @@
   "endpoints": {
     "k8s": {
       "classify-waste": "http://tsbifrost:8090"
+    },
+    "docker": {
+      "classify-waste": "http://tsbifrost:8090"
     }
   },
   "prunesTokenRoles": true,

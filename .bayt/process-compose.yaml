@@ -105,6 +105,44 @@ processes:
     environment:
     - APP_URL=https://localhost:${CADDY_TLS_HOST_PORT:-12413}
     - SETTLE_TIMEOUT_MS=50000
+  airlock:
+    depends_on:
+      airlock-mesh:
+        condition: process_healthy
+      database:
+        condition: process_healthy
+      migrate:
+        condition: process_completed_successfully
+      airlock-upgrade:
+        condition: process_completed_successfully
+      "bayt:portcheck":
+        condition: process_completed_successfully
+    entrypoint:
+    - mise
+    - x
+    - --
+    - nu
+    - -c
+    - "let base = ($$env.BAYT_LOCAL_WORK_DIR? | default $$nu.temp-dir); let dir = ($$base | path join $$'airlock-($$nu.pid)-(random int 1000..9999)'); mkdir ($$dir | path join 'effects'); cp -f 'services/airlock/effects.json' ($$dir | path join 'effects.json'); cp -f 'effects/classify-waste.js' ($$dir | path join 'effects/classify-waste.js'); let app = (if (($$env.AIRLOCK_APP_DIR? | default '') != '') { $$env.AIRLOCK_APP_DIR } else if ('services/airlock/main.ts' | path exists) { 'services/airlock' } else { ((^mise where github:bonisoft3/mecha | str trim) | path join 'services/airlock') }); with-env { AIRLOCK_DIR: $$dir } { exec deno run --frozen --unstable-worker-options --allow-net --allow-read --allow-env --allow-sys --config ($$app | path join 'deno.json') ($$app | path join 'main.ts') }"
+    availability:
+      exit_on_skipped: true
+      restart: on_failure
+      backoff_seconds: 1
+      max_restarts: 15
+    environment:
+    - >-
+      DATABASE_URL=postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@127.0.0.1:${DATABASE_PG_PORT:-16499}/${POSTGRES_DB:-iris}
+    - MESH_URL=http://127.0.0.1:${AIRLOCK_MESH_HTTP_PORT:-29120}
+    - ORIGIN=${ORIGIN:-https://localhost:${CADDY_TLS_HOST_PORT:-12413}}
+    - PORT=${AIRLOCK_TCP_PORT:-16017}
+    readiness_probe:
+      exec:
+        command: bayt microcheck portcheck --port ${AIRLOCK_TCP_PORT:-16017}
+      period_seconds: 5
+      timeout_seconds: 5
+      failure_threshold: 36
+    shutdown:
+      timeout_seconds: 10
   tsbifrost:
     depends_on:
       "bayt:portcheck":
@@ -349,44 +387,6 @@ processes:
     - POKE_URL=http://127.0.0.1:${TICKER_HTTP_PORT:-32067}
     - >-
       SERVICE_JWT=${SERVICE_JWT:-eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtZWNoYTpzdGFjayIsInJvbGUiOiJzZXJ2aWNlIiwic3ViIjoiMDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAwIiwiZXhwIjoxOTg4MTUwNDAwfQ.K4ZX9EDs-BwPIh3r_ZOKmO9XfrQrEx18rwlw3siXcxs}
-  airlock:
-    depends_on:
-      airlock-mesh:
-        condition: process_healthy
-      database:
-        condition: process_healthy
-      migrate:
-        condition: process_completed_successfully
-      airlock-upgrade:
-        condition: process_completed_successfully
-      "bayt:portcheck":
-        condition: process_completed_successfully
-    entrypoint:
-    - mise
-    - x
-    - --
-    - nu
-    - -c
-    - "let base = ($$env.BAYT_LOCAL_WORK_DIR? | default $$nu.temp-dir); let dir = ($$base | path join $$'airlock-($$nu.pid)-(random int 1000..9999)'); mkdir ($$dir | path join 'effects'); cp -f 'services/airlock/effects.json' ($$dir | path join 'effects.json'); cp -f 'effects/classify-waste.js' ($$dir | path join 'effects/classify-waste.js'); let app = (if (($$env.AIRLOCK_APP_DIR? | default '') != '') { $$env.AIRLOCK_APP_DIR } else if ('services/airlock/main.ts' | path exists) { 'services/airlock' } else { ((^mise where github:bonisoft3/mecha | str trim) | path join 'services/airlock') }); with-env { AIRLOCK_DIR: $$dir } { exec deno run --frozen --unstable-worker-options --allow-net --allow-read --allow-env --allow-sys --config ($$app | path join 'deno.json') ($$app | path join 'main.ts') }"
-    availability:
-      exit_on_skipped: true
-      restart: on_failure
-      backoff_seconds: 1
-      max_restarts: 15
-    environment:
-    - >-
-      DATABASE_URL=postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@127.0.0.1:${DATABASE_PG_PORT:-16499}/${POSTGRES_DB:-iris}
-    - MESH_URL=http://127.0.0.1:${AIRLOCK_MESH_HTTP_PORT:-29120}
-    - ORIGIN=${ORIGIN:-https://localhost:${CADDY_TLS_HOST_PORT:-12413}}
-    - PORT=${AIRLOCK_TCP_PORT:-16017}
-    readiness_probe:
-      exec:
-        command: bayt microcheck portcheck --port ${AIRLOCK_TCP_PORT:-16017}
-      period_seconds: 5
-      timeout_seconds: 5
-      failure_threshold: 36
-    shutdown:
-      timeout_seconds: 10
   airlock-mesh:
     depends_on:
       tsbifrost:

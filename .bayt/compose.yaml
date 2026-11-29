@@ -77,6 +77,13 @@ services:
     profiles:
     - ci
     scale: 1
+  airlock:
+    extends:
+      file: ./compose.airlock.yaml
+      service: iris-airlock
+    profiles:
+    - airlock
+    scale: 1
   tsbifrost:
     extends:
       file: ./compose.tsbifrost.yaml
@@ -125,13 +132,6 @@ services:
       service: iris-clock
     profiles:
     - clock
-    scale: 1
-  airlock:
-    extends:
-      file: ./compose.airlock.yaml
-      service: iris-airlock
-    profiles:
-    - airlock
     scale: 1
   airlock-mesh:
     extends:

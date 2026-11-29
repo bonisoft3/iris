@@ -588,11 +588,11 @@
         "ci-ledger_srcs",
         "integrate_srcs",
         "caddy_srcs",
+        "airlock_srcs",
         "served_srcs",
         "served-release_srcs",
         "database_srcs",
         "migrate_srcs",
-        "airlock_srcs",
         "airlock-mesh_srcs",
         "setup_srcs",
         "check-ledger_srcs"
@@ -643,6 +643,18 @@
           "outs": {
             "globs": [
               "docker/Caddyfile"
+            ],
+            "exclude": []
+          }
+        },
+        {
+          "project": "iris",
+          "name": "airlock_srcs",
+          "dir": ".",
+          "outs": {
+            "globs": [
+              "services/airlock/effects.json",
+              "effects/classify-waste.js"
             ],
             "exclude": []
           }
@@ -952,18 +964,6 @@
         },
         {
           "project": "iris",
-          "name": "airlock_srcs",
-          "dir": ".",
-          "outs": {
-            "globs": [
-              "services/airlock/effects.json",
-              "effects/classify-waste.js"
-            ],
-            "exclude": []
-          }
-        },
-        {
-          "project": "iris",
           "name": "airlock-mesh_srcs",
           "dir": ".",
           "outs": {
@@ -1067,11 +1067,11 @@
     "ci-ledger_bayt",
     "integrate_srcs",
     "caddy_srcs",
+    "airlock_srcs",
     "served_srcs",
     "served-release_srcs",
     "database_srcs",
     "migrate_srcs",
-    "airlock_srcs",
     "airlock-mesh_srcs",
     "setup_srcs",
     "check-ledger_srcs"
@@ -1219,6 +1219,18 @@
       "outs": {
         "globs": [
           "docker/Caddyfile"
+        ],
+        "exclude": []
+      }
+    },
+    {
+      "name": "airlock_srcs",
+      "project": "iris",
+      "dir": ".",
+      "outs": {
+        "globs": [
+          "services/airlock/effects.json",
+          "effects/classify-waste.js"
         ],
         "exclude": []
       }
@@ -1522,18 +1534,6 @@
         "globs": [
           "services/database/pgroll/20261114_ugc_translation.json",
           "services/database/pgroll/20261122_machines.json"
-        ],
-        "exclude": []
-      }
-    },
-    {
-      "name": "airlock_srcs",
-      "project": "iris",
-      "dir": ".",
-      "outs": {
-        "globs": [
-          "services/airlock/effects.json",
-          "effects/classify-waste.js"
         ],
         "exclude": []
       }

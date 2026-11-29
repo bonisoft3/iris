@@ -47,11 +47,11 @@ services:
         iris-integrate_srcs: service:iris-integrate_srcs
         iris-integrate_bayt: service:iris-integrate_bayt
         iris-caddy_srcs: service:iris-caddy_srcs
+        iris-airlock_srcs: service:iris-airlock_srcs
         iris-served_srcs: service:iris-served_srcs
         iris-served-release_srcs: service:iris-served-release_srcs
         iris-database_srcs: service:iris-database_srcs
         iris-migrate_srcs: service:iris-migrate_srcs
-        iris-airlock_srcs: service:iris-airlock_srcs
         iris-airlock-mesh_srcs: service:iris-airlock-mesh_srcs
         bayt: >-
           ${BAYT_RUNTIME:-docker-image://bonitao/bayt-runtime:1.5.4@sha256:5bda4d9d7a43bdeca9ccaa0597eaf542f1a14d7f55c84e8cd79cbf19a40cffdd}
@@ -161,11 +161,11 @@ services:
       additional_contexts:
         iris-integrate_bayt: service:iris-integrate_bayt
         iris-caddy_bayt: service:iris-caddy_bayt
+        iris-airlock_bayt: service:iris-airlock_bayt
         iris-served_bayt: service:iris-served_bayt
         iris-served-release_bayt: service:iris-served-release_bayt
         iris-database_bayt: service:iris-database_bayt
         iris-migrate_bayt: service:iris-migrate_bayt
-        iris-airlock_bayt: service:iris-airlock_bayt
         iris-airlock-mesh_bayt: service:iris-airlock-mesh_bayt
       context: ..
       dockerfile: .bayt/Dockerfile.ci-visual
