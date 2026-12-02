@@ -1483,7 +1483,7 @@
         "manual": true,
         "build": {
           "additional_contexts": {
-            "libraries_mecha-extensions-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-extensions:0.41.0@sha256:2b691abb92b3c6d3b42614e545c651e1f9e94294a0201b5f3bc25112f875b067}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-extensions-image}"
+            "libraries_mecha-extensions-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-extensions:0.42.0@sha256:2b691abb92b3c6d3b42614e545c651e1f9e94294a0201b5f3bc25112f875b067}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-extensions-image}"
           },
           "secrets": [],
           "args": {}
@@ -3351,7 +3351,7 @@
         "manual": true,
         "build": {
           "additional_contexts": {
-            "plugins_omnishell-runtime-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/omnishell:0.43.0@sha256:859b5b3a4ebcd966a67561025a5383b51c67e2229ae4d546cbe5bc6234f36d3c}${MONOREPO_COMPOSE_MODE:+:plugins_omnishell-runtime-image}"
+            "plugins_omnishell-runtime-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/omnishell:0.44.0@sha256:a36623d9f6108ab17f7a98e7450eebc758ce205c06779e0c833569c1cfced401}${MONOREPO_COMPOSE_MODE:+:plugins_omnishell-runtime-image}"
           },
           "secrets": [],
           "args": {}
@@ -5332,7 +5332,7 @@
         "manual": false,
         "build": {
           "additional_contexts": {
-            "libraries_mecha-airlock-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-airlock:0.41.0@sha256:60a78b9c81c229d9a9aa03a78c69b1c6745fb6eedc32cfe1ef1d6a4c396c8934}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-airlock-image}"
+            "libraries_mecha-airlock-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-airlock:0.42.0@sha256:0195f8a14f287864213dc32a992bdf417a685c960c4f0e8c19e4f7491ef584b0}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-airlock-image}"
           },
           "secrets": [],
           "args": {}
@@ -5580,7 +5580,7 @@
         "manual": false,
         "build": {
           "additional_contexts": {
-            "libraries_mecha-airlock-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-airlock:0.41.0@sha256:60a78b9c81c229d9a9aa03a78c69b1c6745fb6eedc32cfe1ef1d6a4c396c8934}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-airlock-image}"
+            "libraries_mecha-airlock-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-airlock:0.42.0@sha256:0195f8a14f287864213dc32a992bdf417a685c960c4f0e8c19e4f7491ef584b0}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-airlock-image}"
           },
           "secrets": [],
           "args": {}
@@ -5730,6 +5730,7 @@
           "services/database/migrations/006_policies.sql",
           "services/database/migrations/007_txid.sql",
           "services/database/migrations/008_publication.sql",
+          "services/database/migrations/805_type_aggregates.sql",
           "services/database/migrations/003_rls.sql",
           "services/database/migrations/005_create_tables.sql",
           "services/database/migrations/010_machines.sql",
@@ -5781,6 +5782,7 @@
               "services/database/migrations/006_policies.sql",
               "services/database/migrations/007_txid.sql",
               "services/database/migrations/008_publication.sql",
+              "services/database/migrations/805_type_aggregates.sql",
               "services/database/migrations/003_rls.sql",
               "services/database/migrations/005_create_tables.sql",
               "services/database/migrations/010_machines.sql",
@@ -5875,7 +5877,7 @@
         "manual": false,
         "build": {
           "additional_contexts": {
-            "libraries_mecha-database-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-database:0.41.0@sha256:06e8a0f3775cd1417f8cb7b79d2dd8b1636934344ea13efd92ca106e9b943a5c}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-database-image}"
+            "libraries_mecha-database-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-database:0.42.0@sha256:7aa1ae87e3d9a3a25308255c25595a49d922ccf4b524e1cdf766fb65696eda42}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-database-image}"
           },
           "secrets": [],
           "args": {}
@@ -5960,6 +5962,11 @@
             {
               "action": "rebuild",
               "path": "../services/database/migrations/008_publication.sql",
+              "target": "/docker-entrypoint-initdb.d"
+            },
+            {
+              "action": "rebuild",
+              "path": "../services/database/migrations/805_type_aggregates.sql",
               "target": "/docker-entrypoint-initdb.d"
             },
             {
@@ -6157,7 +6164,7 @@
         "manual": false,
         "build": {
           "additional_contexts": {
-            "libraries_mecha-database-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-database:0.41.0@sha256:06e8a0f3775cd1417f8cb7b79d2dd8b1636934344ea13efd92ca106e9b943a5c}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-database-image}"
+            "libraries_mecha-database-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-database:0.42.0@sha256:7aa1ae87e3d9a3a25308255c25595a49d922ccf4b524e1cdf766fb65696eda42}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-database-image}"
           },
           "secrets": [],
           "args": {}
@@ -6282,7 +6289,7 @@
         "manual": false,
         "build": {
           "additional_contexts": {
-            "libraries_mecha-database-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-database:0.41.0@sha256:06e8a0f3775cd1417f8cb7b79d2dd8b1636934344ea13efd92ca106e9b943a5c}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-database-image}"
+            "libraries_mecha-database-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-database:0.42.0@sha256:7aa1ae87e3d9a3a25308255c25595a49d922ccf4b524e1cdf766fb65696eda42}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-database-image}"
           },
           "secrets": [],
           "args": {}
@@ -6410,7 +6417,7 @@
         "manual": false,
         "build": {
           "additional_contexts": {
-            "libraries_mecha-auth-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-auth:0.41.0@sha256:d0193140d064046610e410a687ef180ab5fa8ac9adebfd7daad440f34227c25f}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-auth-image}"
+            "libraries_mecha-auth-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-auth:0.42.0@sha256:681437bca4f195ab38bf741f6f930bc517fc0675f84b34b4fe980cd18016e601}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-auth-image}"
           },
           "secrets": [],
           "args": {}
@@ -6573,7 +6580,7 @@
         "manual": false,
         "build": {
           "additional_contexts": {
-            "libraries_mecha-ticker-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-ticker:0.41.0@sha256:4f5bb85918795221c624a43b8b35a763b71165a2d391448d65b03649b38784f0}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-ticker-image}"
+            "libraries_mecha-ticker-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-ticker:0.42.0@sha256:d26ffa56a989123c0d652b2a63f19420b2b99d28d7f37844dff793f8abe48044}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-ticker-image}"
           },
           "secrets": [],
           "args": {}
@@ -6713,7 +6720,7 @@
         "manual": false,
         "build": {
           "additional_contexts": {
-            "libraries_mecha-clock-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-clock:0.41.0@sha256:5e1219620496c802dc8d699f38fd271f2d9fdeda1f10bd5731644205cecb24c3}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-clock-image}"
+            "libraries_mecha-clock-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-clock:0.42.0@sha256:5e1219620496c802dc8d699f38fd271f2d9fdeda1f10bd5731644205cecb24c3}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-clock-image}"
           },
           "secrets": [],
           "args": {}
@@ -6904,8 +6911,8 @@
         "manual": false,
         "build": {
           "additional_contexts": {
-            "libraries_mecha-mesh-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-mesh:0.41.0@sha256:741e59654afdbf1e90005fca733db281e341815230c74b319a6dd72e4ebeecd4}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-mesh-image}",
-            "libraries_mecha-airlock-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-airlock:0.41.0@sha256:60a78b9c81c229d9a9aa03a78c69b1c6745fb6eedc32cfe1ef1d6a4c396c8934}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-airlock-image}"
+            "libraries_mecha-mesh-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-mesh:0.42.0@sha256:741e59654afdbf1e90005fca733db281e341815230c74b319a6dd72e4ebeecd4}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-mesh-image}",
+            "libraries_mecha-airlock-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-airlock:0.42.0@sha256:0195f8a14f287864213dc32a992bdf417a685c960c4f0e8c19e4f7491ef584b0}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-airlock-image}"
           },
           "secrets": [],
           "args": {}
@@ -7162,7 +7169,7 @@
         "manual": true,
         "build": {
           "additional_contexts": {
-            "plugins_omnishell-runtime-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/omnishell:0.43.0@sha256:859b5b3a4ebcd966a67561025a5383b51c67e2229ae4d546cbe5bc6234f36d3c}${MONOREPO_COMPOSE_MODE:+:plugins_omnishell-runtime-image}"
+            "plugins_omnishell-runtime-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/omnishell:0.44.0@sha256:a36623d9f6108ab17f7a98e7450eebc758ce205c06779e0c833569c1cfced401}${MONOREPO_COMPOSE_MODE:+:plugins_omnishell-runtime-image}"
           },
           "secrets": [],
           "args": {}
@@ -9130,7 +9137,7 @@
         "manual": true,
         "build": {
           "additional_contexts": {
-            "plugins_omnishell-runtime-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/omnishell:0.43.0@sha256:859b5b3a4ebcd966a67561025a5383b51c67e2229ae4d546cbe5bc6234f36d3c}${MONOREPO_COMPOSE_MODE:+:plugins_omnishell-runtime-image}"
+            "plugins_omnishell-runtime-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/omnishell:0.44.0@sha256:a36623d9f6108ab17f7a98e7450eebc758ce205c06779e0c833569c1cfced401}${MONOREPO_COMPOSE_MODE:+:plugins_omnishell-runtime-image}"
           },
           "secrets": [],
           "args": {}
