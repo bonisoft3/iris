@@ -5,8 +5,8 @@ services:
       additional_contexts:
         iris-crud: service:iris-crud
         iris-served: service:iris-served
-        root: ..
-      context: ..
+        root: ".."
+      context: ".."
       dockerfile: .bayt/Dockerfile.caddy
       target: caddy
       tags:
@@ -329,7 +329,7 @@ services:
       additional_contexts:
         iris-crud_bayt: service:iris-crud_bayt
         iris-served_bayt: service:iris-served_bayt
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.caddy
       target: caddy_bayt
       args:
@@ -340,7 +340,7 @@ services:
     scale: 0
   iris-caddy_srcs:
     build:
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.caddy
       target: caddy_srcs
       args:

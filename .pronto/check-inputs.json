@@ -2255,6 +2255,14 @@
       "src": "services/database/baseline/005_create_tables.sql"
     },
     {
+      "name": "006_policies.sql",
+      "src": "services/database/baseline/006_policies.sql"
+    },
+    {
+      "name": "008_publication.sql",
+      "src": "services/database/baseline/008_publication.sql"
+    },
+    {
       "name": "010_machines.sql",
       "src": "services/database/baseline/010_machines.sql"
     },

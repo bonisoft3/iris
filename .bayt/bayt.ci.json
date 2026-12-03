@@ -58,7 +58,7 @@
     "preambleCopyContexts": [
       {
         "name": "bayt",
-        "image": "bonitao/bayt-runtime:1.5.4@sha256:5bda4d9d7a43bdeca9ccaa0597eaf542f1a14d7f55c84e8cd79cbf19a40cffdd"
+        "image": "bonitao/bayt-runtime:1.5.5@sha256:62216c5abe99583fccaf1976446ba6cb59619fea047b6109a72dc7195a8e62fe"
       },
       {
         "name": "alpine/socat:1.8.0.0@sha256:a6be4c0262b339c53ddad723cdd178a1a13271e1137c65e27f90a08c16de02b8"
@@ -592,6 +592,7 @@
         "served-source_srcs",
         "database_srcs",
         "migrate_srcs",
+        "auth_srcs",
         "airlock-mesh_srcs",
         "setup_srcs",
         "check-ledger_srcs"
@@ -653,6 +654,7 @@
           "outs": {
             "globs": [
               "services/airlock/effects.json",
+              "config.json",
               "effects/classify-waste.js"
             ],
             "exclude": []
@@ -800,12 +802,12 @@
               "services/database/migrations/001_roles.sql",
               "services/database/migrations/002_grants.sql",
               "services/database/migrations/004_types.sql",
-              "services/database/migrations/006_policies.sql",
               "services/database/migrations/007_txid.sql",
-              "services/database/migrations/008_publication.sql",
               "services/database/migrations/805_type_aggregates.sql",
               "services/database/migrations/003_rls.sql",
               "services/database/migrations/005_create_tables.sql",
+              "services/database/migrations/006_policies.sql",
+              "services/database/migrations/008_publication.sql",
               "services/database/migrations/010_machines.sql",
               "services/database/migrations/013_me_provision.sql",
               "services/database/migrations/014_default_privileges.sql",
@@ -825,7 +827,19 @@
           "outs": {
             "globs": [
               "services/database/pgroll/20261114_ugc_translation.json",
-              "services/database/pgroll/20261122_machines.json"
+              "services/database/pgroll/20261122_machines.json",
+              "services/database/pgroll/20261202_anon_public_select.json"
+            ],
+            "exclude": []
+          }
+        },
+        {
+          "project": "iris",
+          "name": "auth_srcs",
+          "dir": ".",
+          "outs": {
+            "globs": [
+              "config.json"
             ],
             "exclude": []
           }
@@ -836,7 +850,7 @@
           "dir": ".",
           "outs": {
             "globs": [
-              "services/airlock/dapr/classify-waste.yaml"
+              "config.json"
             ],
             "exclude": []
           }
@@ -862,7 +876,8 @@
           "dir": ".",
           "outs": {
             "globs": [
-              "tests/**"
+              "tests/**",
+              ".pronto/cluster.json"
             ],
             "exclude": []
           }
@@ -939,6 +954,7 @@
     "served-source_srcs",
     "database_srcs",
     "migrate_srcs",
+    "auth_srcs",
     "airlock-mesh_srcs",
     "setup_srcs",
     "check-ledger_srcs"
@@ -1097,6 +1113,7 @@
       "outs": {
         "globs": [
           "services/airlock/effects.json",
+          "config.json",
           "effects/classify-waste.js"
         ],
         "exclude": []
@@ -1244,12 +1261,12 @@
           "services/database/migrations/001_roles.sql",
           "services/database/migrations/002_grants.sql",
           "services/database/migrations/004_types.sql",
-          "services/database/migrations/006_policies.sql",
           "services/database/migrations/007_txid.sql",
-          "services/database/migrations/008_publication.sql",
           "services/database/migrations/805_type_aggregates.sql",
           "services/database/migrations/003_rls.sql",
           "services/database/migrations/005_create_tables.sql",
+          "services/database/migrations/006_policies.sql",
+          "services/database/migrations/008_publication.sql",
           "services/database/migrations/010_machines.sql",
           "services/database/migrations/013_me_provision.sql",
           "services/database/migrations/014_default_privileges.sql",
@@ -1269,7 +1286,19 @@
       "outs": {
         "globs": [
           "services/database/pgroll/20261114_ugc_translation.json",
-          "services/database/pgroll/20261122_machines.json"
+          "services/database/pgroll/20261122_machines.json",
+          "services/database/pgroll/20261202_anon_public_select.json"
+        ],
+        "exclude": []
+      }
+    },
+    {
+      "name": "auth_srcs",
+      "project": "iris",
+      "dir": ".",
+      "outs": {
+        "globs": [
+          "config.json"
         ],
         "exclude": []
       }
@@ -1280,7 +1309,7 @@
       "dir": ".",
       "outs": {
         "globs": [
-          "services/airlock/dapr/classify-waste.yaml"
+          "config.json"
         ],
         "exclude": []
       }
@@ -1306,7 +1335,8 @@
       "dir": ".",
       "outs": {
         "globs": [
-          "tests/**"
+          "tests/**",
+          ".pronto/cluster.json"
         ],
         "exclude": []
       }

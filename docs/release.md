@@ -17,6 +17,10 @@ assets are baked into the image and served immutably from `/pictures/<sha256>`.
 
 ## Cloudflare
 
+Each cloudflare deployment releases as `./saytw release@<name>`: `cloudflare`
+(iris.bonisoft3.com, sandbox, Workers `iris-cloudflare`) and `production`
+(iris.cleaning, Workers `iris`).
+
 `./saytw release@cloudflare --snapshot` builds `dist/cloudflare` as a dry-run
 bundle without minting a git tag. Without `--snapshot` it tags
 `apps/iris/vX.Y.Z` on HEAD and publishes the Cloudflare Worker with `wrangler`,

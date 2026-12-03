@@ -14,6 +14,25 @@ _catalogues:        _ @embed(glob="messages/*.json")
 _pictures:          _ @embed(file="assets/manifest.json")
 _ugcTranslationSql: _ @embed(file="migrations/20261114_ugc_translation.sql", type=text)
 _machinesSql:       _ @embed(file="migrations/20261122_machines.sql", type=text)
+_anonPublicSelectSql: """
+	DO $$ DECLARE target text; rel char; BEGIN
+	  FOREACH target IN ARRAY ARRAY[
+	    'app_user','track_request','trash_item','trash_item_translation','translation_request','disposal_place'
+	  ] LOOP
+	    SELECT c.relkind INTO rel FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+	      WHERE n.nspname = 'public' AND c.relname = target;
+	    IF rel IN ('r', 'p') THEN
+	      EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', target || '_anon_select', target);
+	      EXECUTE format('CREATE POLICY %I ON public.%I FOR SELECT TO anon USING (true)', target || '_anon_select', target);
+	    END IF;
+	    IF rel IN ('r', 'p', 'v', 'm') THEN
+	      EXECUTE format('GRANT SELECT ON public.%I TO anon', target);
+	    END IF;
+	  END LOOP;
+	END $$;
+	REVOKE INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public FROM anon;
+	NOTIFY pgrst, 'reload schema';
+	"""
 
 code: pronto.#App & {
 	meta: name:        "iris"
@@ -22,6 +41,15 @@ code: pronto.#App & {
 	meta: targets: ["docker", "cloudflare"]
 	meta: clocks: ["docker", "cloudflare"]
 	meta: domain: "iris.cleaning"
+	// `release@cloudflare` releases the sandbox, `release@production`
+	// iris.cleaning, its Worker keeping the name its data lives under. Iris's
+	// edge reads no secret of its own, so neither decrypts any.
+	meta: deployments: {
+		production: {target: "cloudflare", tier: "production", domain: "iris.cleaning", name: "iris"}
+		// Google through the operator's broker: iris's own client names
+		// production's origin alone.
+		cloudflare: {target: "cloudflare", tier: "sandbox", domain: "iris.bonisoft3.com", with: identity: broker: "https://id.bonisoft3.com"}
+	}
 	meta: i18n: {
 		default: "en"
 		locales: {
@@ -105,6 +133,9 @@ code: pronto.#App & {
 		{name: "003_rls.sql", src: "services/database/sql/003_rls.txt"},
 		// As deployed before atomic RLS DDL (#2444); live directories check its digest.
 		{name: "005_create_tables.sql", src: "services/database/baseline/005_create_tables.sql"},
+		// As production applied them; 20261202_anon_public_select carries them forward.
+		{name: "006_policies.sql", src: "services/database/baseline/006_policies.sql"},
+		{name: "008_publication.sql", src: "services/database/baseline/008_publication.sql"},
 		// As production applied it (v0.1.9); 20261122_machines restates it.
 		{name: "010_machines.sql", src: "services/database/baseline/010_machines.sql"},
 		{name: "013_me_provision.sql", src: "services/database/sql/013_me_provision.sql"},
@@ -118,6 +149,7 @@ code: pronto.#App & {
 
 	state: migrations: "20261114_ugc_translation": {operations: [{sql: {up: _ugcTranslationSql, onComplete: true}}]}
 	state: migrations: "20261122_machines": {operations: [{sql: up: _machinesSql}]}
+	state: migrations: "20261202_anon_public_select": {operations: [{sql: {up: _anonPublicSelectSql, onComplete: true}}]}
 
 	surface: design: (pronto.#DesignMd & {text: _designMd}).design
 

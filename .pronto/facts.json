@@ -202,7 +202,7 @@
     {"path":"shell/shared/iris.css","token":"--font-mono"}
   ],
   "artifact": [
-    {"path":"program.cue","sha256":"9e583f4272fefa51d438ac38c1547de0d421c950c9fc9044157333f02ed70d54","derived":false},
+    {"path":"program.cue","sha256":"71eb6c2977530262e4bffae5fc512c6a51c85719cc7b1e259776c57c4b030dc4","derived":false},
     {"path":"DESIGN.md","sha256":"d37d503b85a9c2a7fb8930e8679d3c6bedd0e1ecf1f5ee36a3b8090f8ba5fae2","derived":false},
     {"path":"ir.html","sha256":"1b1704ff04e4c7ef8adafa06d3d1dd81becba82f10c32b739843248b778218ee","derived":false},
     {"path":"acceptance.md","sha256":"29aad532469e51d7bcd00673e66dc58af2cb34009090388ccdb1da66cc3755ce","derived":false},

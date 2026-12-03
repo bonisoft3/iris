@@ -4,7 +4,7 @@ services:
     build:
       additional_contexts:
         iris-setup: service:iris-setup
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.generate
       target: generate
       tags:
@@ -20,7 +20,7 @@ services:
     build:
       additional_contexts:
         iris-setup_bayt: service:iris-setup_bayt
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.generate
       target: generate_bayt
       args:
@@ -33,7 +33,7 @@ services:
     build:
       additional_contexts:
         iris-setup_srcs: service:iris-setup_srcs
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.generate
       target: generate_srcs
       args:

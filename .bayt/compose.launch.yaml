@@ -11,7 +11,7 @@ services:
         iris-auth: service:iris-auth
         iris-clock: service:iris-clock
         iris-airlock: service:iris-airlock
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.launch
       target: launch
       tags:
@@ -69,7 +69,7 @@ services:
         iris-auth_bayt: service:iris-auth_bayt
         iris-clock_bayt: service:iris-clock_bayt
         iris-airlock_bayt: service:iris-airlock_bayt
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.launch
       target: launch_bayt
       args:

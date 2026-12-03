@@ -1,4 +1,4 @@
-// Production is iris.cleaning (iris.bonisoft3.com is staging, ../.say.cue); www keeps its links working there.
+// Production is iris.cleaning (iris.bonisoft3.com is staging, ../program.cue meta.deployments); www keeps its links working there.
 export default {
 	fetch(request) {
 		const { pathname, search } = new URL(request.url);

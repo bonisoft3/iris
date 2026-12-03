@@ -6,7 +6,7 @@ services:
         iris-database: service:iris-database
         iris-migrate: service:iris-migrate
         iris-airlock-upgrade: service:iris-airlock-upgrade
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.crud
       target: crud
       tags:
@@ -57,7 +57,7 @@ services:
         iris-database_bayt: service:iris-database_bayt
         iris-migrate_bayt: service:iris-migrate_bayt
         iris-airlock-upgrade_bayt: service:iris-airlock-upgrade_bayt
-      context: ..
+      context: ".."
       dockerfile: .bayt/Dockerfile.crud
       target: crud_bayt
       args:

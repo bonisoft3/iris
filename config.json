@@ -1,0 +1,72 @@
+{
+  "deployments": {
+    "dev": {
+      "effects": {
+        "classify-waste": {
+          "ai": "text",
+          "tier": "heavy",
+          "url": "${TSBIFROST_URL:-http://tsbifrost:8090}"
+        }
+      },
+      "identity": {
+        "providers": []
+      },
+      "tier": "dev",
+      "target": "compose"
+    },
+    "docker": {
+      "effects": {
+        "classify-waste": {
+          "ai": "text",
+          "tier": "heavy",
+          "url": "${TSBIFROST_URL:-http://tsbifrost:8090}"
+        }
+      },
+      "identity": {
+        "providers": [
+          "google",
+          "bluesky"
+        ]
+      },
+      "tier": "production",
+      "target": "docker"
+    },
+    "production": {
+      "domain": "iris.cleaning",
+      "effects": {
+        "classify-waste": {
+          "ai": "text",
+          "tier": "heavy",
+          "url": "${TSBIFROST_URL:-http://tsbifrost:8090}"
+        }
+      },
+      "identity": {
+        "providers": [
+          "google",
+          "bluesky"
+        ]
+      },
+      "tier": "production",
+      "target": "cloudflare"
+    },
+    "cloudflare": {
+      "domain": "iris.bonisoft3.com",
+      "effects": {
+        "classify-waste": {
+          "ai": "text",
+          "tier": "heavy",
+          "url": "${TSBIFROST_URL:-http://tsbifrost:8090}"
+        }
+      },
+      "identity": {
+        "broker": "https://id.bonisoft3.com",
+        "providers": [
+          "google",
+          "bluesky"
+        ]
+      },
+      "tier": "sandbox",
+      "target": "cloudflare"
+    }
+  }
+}

@@ -9,7 +9,7 @@ type JourneyItem = {
   spec?: { screen: string; accepts?: string };
   role?: string;
   path?: string;
-  run?: (page: any, ctx?: { baseUrl?: string; targetUrl?: string }) => Promise<void>;
+  run?: (page: any, ctx?: { baseUrl?: string; targetUrl?: string; deployment?: unknown }) => Promise<void>;
 };
 
 type Seed = {
@@ -240,16 +240,24 @@ const phoneLayout: JourneyItem = {
   },
 };
 
+// The sign-in of the deployment verify@<name> checks, as its config.json
+// section names it (pronto's verify passes it as ctx.deployment).
+function deployedIdentity(ctx?: { deployment?: unknown }): { providers: string[]; broker?: string } {
+  const identity = (ctx?.deployment as { identity?: { providers: string[]; broker?: string } } | undefined)?.identity;
+  if (identity === undefined) throw new Error("verify names no deployment whose sign-in to check: run verify@<deployment>");
+  return identity;
+}
+
 // Google signs a person in by its own button on production, framed from the
-// auth service's page for iris's own client; a deployment with OIDC_BROKER
-// (staging, .say.cue) signs in through the broker's redirect instead.
+// auth service's page for iris's own client; a deployment with a broker signs
+// in through the broker's redirect instead.
 const googleSignIn: JourneyItem = {
   spec: { screen: "gallery", accepts: "accept-signin-google" },
   async run(page, ctx) {
     const origin = new URL(ctx?.baseUrl ?? ctx?.targetUrl ?? "").origin;
     await page.goto(`${origin}/auth/oidc`, { waitUntil: "domcontentloaded" });
     const offered = JSON.parse(await page.evaluate(() => document.body?.textContent ?? "")) as { providers?: string[]; credential?: Record<string, string> };
-    if (Deno.env.get("OIDC_BROKER")) {
+    if (deployedIdentity(ctx).broker !== undefined) {
       if (!offered.providers?.includes("google") || offered.credential?.google !== undefined) {
         throw new Error(`the broker release misconfigured Google sign-in: ${JSON.stringify(offered)}`);
       }
