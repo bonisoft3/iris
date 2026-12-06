@@ -49,6 +49,7 @@ services:
         iris-caddy_srcs: service:iris-caddy_srcs
         iris-airlock_srcs: service:iris-airlock_srcs
         iris-served-source_srcs: service:iris-served-source_srcs
+        iris-tsbifrost_srcs: service:iris-tsbifrost_srcs
         iris-database_srcs: service:iris-database_srcs
         iris-migrate_srcs: service:iris-migrate_srcs
         iris-auth_srcs: service:iris-auth_srcs
@@ -163,6 +164,7 @@ services:
         iris-caddy_bayt: service:iris-caddy_bayt
         iris-airlock_bayt: service:iris-airlock_bayt
         iris-served-source_bayt: service:iris-served-source_bayt
+        iris-tsbifrost_bayt: service:iris-tsbifrost_bayt
         iris-database_bayt: service:iris-database_bayt
         iris-migrate_bayt: service:iris-migrate_bayt
         iris-auth_bayt: service:iris-auth_bayt

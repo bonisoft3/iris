@@ -1,6 +1,24 @@
 {
   "deployments": {
     "dev": {
+      "ai": {
+        "models": {
+          "text": {
+            "cheap": "gemma3:4b",
+            "heavy": "gemma3:12b"
+          }
+        },
+        "text": [
+          "device",
+          "cheap",
+          "heavy"
+        ],
+        "image": [
+          "device",
+          "cheap",
+          "heavy"
+        ]
+      },
       "effects": {
         "classify-waste": {
           "ai": "text",
@@ -15,6 +33,18 @@
       "target": "compose"
     },
     "docker": {
+      "ai": {
+        "text": [
+          "device",
+          "cheap",
+          "heavy"
+        ],
+        "image": [
+          "device",
+          "cheap",
+          "heavy"
+        ]
+      },
       "effects": {
         "classify-waste": {
           "ai": "text",
@@ -32,6 +62,44 @@
       "target": "docker"
     },
     "production": {
+      "ai": {
+        "models": {
+          "text": {
+            "cheap": {
+              "provider": "google",
+              "model": "gemini-2.5-flash",
+              "params": {
+                "generationConfig": {
+                  "thinkingConfig": {
+                    "thinkingBudget": 0
+                  }
+                }
+              }
+            },
+            "heavy": {
+              "provider": "google",
+              "model": "gemini-2.5-flash",
+              "params": {
+                "generationConfig": {
+                  "thinkingConfig": {
+                    "thinkingBudget": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "text": [
+          "device",
+          "cheap",
+          "heavy"
+        ],
+        "image": [
+          "device",
+          "cheap",
+          "heavy"
+        ]
+      },
       "domain": "iris.cleaning",
       "effects": {
         "classify-waste": {
@@ -50,6 +118,44 @@
       "target": "cloudflare"
     },
     "cloudflare": {
+      "ai": {
+        "models": {
+          "text": {
+            "cheap": {
+              "provider": "google",
+              "model": "gemini-2.5-flash",
+              "params": {
+                "generationConfig": {
+                  "thinkingConfig": {
+                    "thinkingBudget": 0
+                  }
+                }
+              }
+            },
+            "heavy": {
+              "provider": "google",
+              "model": "gemini-2.5-flash",
+              "params": {
+                "generationConfig": {
+                  "thinkingConfig": {
+                    "thinkingBudget": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "text": [
+          "device",
+          "cheap",
+          "heavy"
+        ],
+        "image": [
+          "device",
+          "cheap",
+          "heavy"
+        ]
+      },
       "domain": "iris.bonisoft3.com",
       "effects": {
         "classify-waste": {

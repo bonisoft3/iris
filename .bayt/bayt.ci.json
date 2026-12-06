@@ -590,6 +590,7 @@
         "caddy_srcs",
         "airlock_srcs",
         "served-source_srcs",
+        "tsbifrost_srcs",
         "database_srcs",
         "migrate_srcs",
         "auth_srcs",
@@ -794,6 +795,17 @@
         },
         {
           "project": "iris",
+          "name": "tsbifrost_srcs",
+          "dir": ".",
+          "outs": {
+            "globs": [
+              "config.json"
+            ],
+            "exclude": []
+          }
+        },
+        {
+          "project": "iris",
           "name": "database_srcs",
           "dir": ".",
           "outs": {
@@ -952,6 +964,7 @@
     "caddy_srcs",
     "airlock_srcs",
     "served-source_srcs",
+    "tsbifrost_srcs",
     "database_srcs",
     "migrate_srcs",
     "auth_srcs",
@@ -1247,6 +1260,17 @@
           "journal/stitch/specimen-detail-donate.png",
           "robots.txt",
           "sitemap.xml"
+        ],
+        "exclude": []
+      }
+    },
+    {
+      "name": "tsbifrost_srcs",
+      "project": "iris",
+      "dir": ".",
+      "outs": {
+        "globs": [
+          "config.json"
         ],
         "exclude": []
       }

@@ -8,6 +8,7 @@ code: surface: screens: {
 		]
 		writes: []
 		charts: []
+		controls: []
 		files: {handlers: [], adapters: []}
 	}
 	camera: {
@@ -34,6 +35,12 @@ code: surface: screens: {
 			{table: "localized_item", op: "reduce"},
 		]
 		charts: []
+		controls: [
+			{table: "track_request", name: "image_url", type: "hidden", required: false},
+			{table: "track_request", name: "model", type: "hidden", required: false},
+			{table: "track_request", name: "user_language", type: "hidden", required: false},
+			{table: "track_request", name: "user_city", type: "text", required: true, maxlength: 80},
+		]
 		files: {handlers: ["shell/handlers/localize_content.js", "shell/handlers/scan_draft.js"], adapters: []}
 	}
 	detail: {
@@ -63,6 +70,10 @@ code: surface: screens: {
 			{table: "localized_item", op: "reduce"},
 		]
 		charts: []
+		controls: [
+			{table: "translation_request", name: "item_id", type: "hidden", required: false},
+			{table: "translation_request", name: "language", type: "select", required: true},
+		]
 		files: {handlers: ["shell/handlers/detail_view.js", "shell/handlers/localize_content.js"], adapters: []}
 	}
 	gallery: {
@@ -98,6 +109,7 @@ code: surface: screens: {
 			{table: "track_request", op: "reduce"},
 		]
 		charts: []
+		controls: []
 		files: {handlers: ["shell/handlers/gallery_view.js", "shell/handlers/localize_content.js", "shell/handlers/onboarding_step.js"], adapters: []}
 	}
 	intro: {
@@ -108,6 +120,7 @@ code: surface: screens: {
 			{table: "onboarding_step", op: "reduce"},
 		]
 		charts: []
+		controls: []
 		files: {handlers: ["shell/handlers/onboarding_step.js"], adapters: []}
 	}
 	landing: {
@@ -127,6 +140,7 @@ code: surface: screens: {
 			{table: "localized_item", op: "reduce"},
 		]
 		charts: []
+		controls: []
 		files: {handlers: ["shell/handlers/localize_content.js"], adapters: []}
 	}
 }

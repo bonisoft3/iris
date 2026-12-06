@@ -34,6 +34,12 @@ _anonPublicSelectSql: """
 	NOTIFY pgrst, 'reload schema';
 	"""
 
+// The edge's text tiers: Gemini 2.5 Flash, thinking off.
+_edgeAi: text: {
+	cheap: {provider: "google", model: "gemini-2.5-flash", params: generationConfig: thinkingConfig: thinkingBudget: 0}
+	heavy: {provider: "google", model: "gemini-2.5-flash", params: generationConfig: thinkingConfig: thinkingBudget: 0}
+}
+
 code: pronto.#App & {
 	meta: name:        "iris"
 	meta: description: "Multilingual waste classification and circular-recovery field guide: snap discarded items, read step-by-step recycling instructions, and locate neighbourhood drop-off bins."
@@ -45,11 +51,14 @@ code: pronto.#App & {
 	// iris.cleaning, its Worker keeping the name its data lives under. Iris's
 	// edge reads no secret of its own, so neither decrypts any.
 	meta: deployments: {
-		production: {target: "cloudflare", tier: "production", domain: "iris.cleaning", name: "iris"}
+		production: {target: "cloudflare", tier: "production", domain: "iris.cleaning", name: "iris", with: ai: _edgeAi}
 		// Google through the operator's broker: iris's own client names
 		// production's origin alone.
-		cloudflare: {target: "cloudflare", tier: "sandbox", domain: "iris.bonisoft3.com", with: identity: broker: "https://id.bonisoft3.com"}
+		cloudflare: {target: "cloudflare", tier: "sandbox", domain: "iris.bonisoft3.com", with: {identity: broker: "https://id.bonisoft3.com", ai: _edgeAi}}
 	}
+	// Iris's Ollama stand-in serves Gemma 3, the models it is tuned on, in
+	// the compose stack and on the host alike.
+	meta: tiers: dev: ai: text: {cheap: "gemma3:4b", heavy: "gemma3:12b"}
 	meta: i18n: {
 		default: "en"
 		locales: {
@@ -66,42 +75,8 @@ code: pronto.#App & {
 	capabilities: auth: {required: false, service: "/auth"}
 	capabilities: blobs: false
 	capabilities: ai: {
-		text: ["browser", "cheap", "heavy"]
-		image: ["browser", "cheap", "heavy"]
-		targets: local: {
-			text: {
-				cheap: "gemma3:4b"
-				heavy: "gemma3:12b"
-			}
-			image: {
-				cheap: {model: "sd-turbo-q8_0", size: "256x256", steps: 1}
-				heavy: {model: "flux1-schnell-q4_k", size: "384x384", steps: 2}
-			}
-		}
-		targets: docker: {
-			text: {
-				cheap: "gemma3:4b"
-				heavy: "gemma3:12b"
-			}
-		}
-		targets: cloudflare: {
-			text: {
-				cheap: {provider: "google", model: "gemini-2.5-flash", params: generationConfig: thinkingConfig: thinkingBudget: 0}
-				heavy: {provider: "google", model: "gemini-2.5-flash", params: generationConfig: thinkingConfig: thinkingBudget: 0}
-			}
-		}
-		targets: gcp: {
-			text: {
-				cheap: {provider: "google", model: "gemini-2.5-flash", params: generationConfig: thinkingConfig: thinkingBudget: 0}
-				heavy: {provider: "google", model: "gemini-2.5-flash", params: generationConfig: thinkingConfig: thinkingBudget: 0}
-			}
-		}
-		targets: k8s: {
-			text: {
-				cheap: {provider: "google", model: "gemini-2.5-flash", params: generationConfig: thinkingConfig: thinkingBudget: 0}
-				heavy: {provider: "google", model: "gemini-2.5-flash", params: generationConfig: thinkingConfig: thinkingBudget: 0}
-			}
-		}
+		text: ["device", "cheap", "heavy"]
+		image: ["device", "cheap", "heavy"]
 	}
 	capabilities: resources: pictures: {
 		kind:   "img"
@@ -815,8 +790,8 @@ terminal: (pronto.#DefaultTerminal & {"code": code}).out
 _pictureStatics: [for _, v in _pictures {file: "pictures/\(v.file)", target: "/srv/pictures/\(v.file)"}]
 cluster:  (pronto.#DefaultCluster & {"code": code, statics: list.Concat([terminal.surface.statics, _pictureStatics])}).out
 cluster: surface: targets: {
-	// Hermetic Ollama double for `AI_TARGET=docker` CI integration (`airlock-egress` has no internet or GPU);
-	// live deployments route through `targets.{cloudflare,gcp,k8s}` and `BAYT_LOCAL_MOCK_AI=0` uses host Ollama.
+	// Hermetic Ollama double for the compose stack's CI integration (`airlock-egress` has no internet or GPU);
+	// the edge deployments call Gemini and `BAYT_LOCAL_MOCK_AI=0` uses host Ollama.
 	smollm3: bayt.healthcheck.http & {
 		cmd: "builtin": null
 		activate: ""

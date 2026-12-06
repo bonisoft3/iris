@@ -488,6 +488,7 @@
         "./.bayt/compose.caddy.yaml",
         "./.bayt/compose.airlock.yaml",
         "./.bayt/compose.served-source.yaml",
+        "./.bayt/compose.tsbifrost.yaml",
         "./.bayt/compose.database.yaml",
         "./.bayt/compose.migrate.yaml",
         "./.bayt/compose.auth.yaml",
@@ -502,8 +503,7 @@
         "./.bayt/compose.served.yaml",
         "./.bayt/compose.setup.yaml",
         "./.bayt/compose.smollm3.yaml",
-        "./.bayt/compose.ticker.yaml",
-        "./.bayt/compose.tsbifrost.yaml"
+        "./.bayt/compose.ticker.yaml"
       ]
     },
     "outs": {
@@ -536,6 +536,7 @@
         "./.bayt/compose.caddy.yaml",
         "./.bayt/compose.airlock.yaml",
         "./.bayt/compose.served-source.yaml",
+        "./.bayt/compose.tsbifrost.yaml",
         "./.bayt/compose.database.yaml",
         "./.bayt/compose.migrate.yaml",
         "./.bayt/compose.auth.yaml",
@@ -550,8 +551,7 @@
         "./.bayt/compose.served.yaml",
         "./.bayt/compose.setup.yaml",
         "./.bayt/compose.smollm3.yaml",
-        "./.bayt/compose.ticker.yaml",
-        "./.bayt/compose.tsbifrost.yaml"
+        "./.bayt/compose.ticker.yaml"
       ]
     }
   },
@@ -568,6 +568,7 @@
     "caddy_srcs",
     "airlock_srcs",
     "served-source_srcs",
+    "tsbifrost_srcs",
     "database_srcs",
     "migrate_srcs",
     "auth_srcs",
@@ -579,6 +580,7 @@
     "caddy_srcs",
     "airlock_srcs",
     "served-source_srcs",
+    "tsbifrost_srcs",
     "database_srcs",
     "migrate_srcs",
     "auth_srcs",
@@ -590,6 +592,7 @@
     "caddy_srcs",
     "airlock_srcs",
     "served-source_srcs",
+    "tsbifrost_srcs",
     "database_srcs",
     "migrate_srcs",
     "auth_srcs",
@@ -602,6 +605,7 @@
     "./.bayt/compose.caddy.yaml",
     "./.bayt/compose.airlock.yaml",
     "./.bayt/compose.served-source.yaml",
+    "./.bayt/compose.tsbifrost.yaml",
     "./.bayt/compose.database.yaml",
     "./.bayt/compose.migrate.yaml",
     "./.bayt/compose.auth.yaml",
@@ -616,8 +620,7 @@
     "./.bayt/compose.served.yaml",
     "./.bayt/compose.setup.yaml",
     "./.bayt/compose.smollm3.yaml",
-    "./.bayt/compose.ticker.yaml",
-    "./.bayt/compose.tsbifrost.yaml"
+    "./.bayt/compose.ticker.yaml"
   ],
   "chainedDeps": [
     {
@@ -819,6 +822,17 @@
           "journal/stitch/specimen-detail-donate.png",
           "robots.txt",
           "sitemap.xml"
+        ],
+        "exclude": []
+      }
+    },
+    {
+      "name": "tsbifrost_srcs",
+      "project": "iris",
+      "dir": ".",
+      "outs": {
+        "globs": [
+          "config.json"
         ],
         "exclude": []
       }

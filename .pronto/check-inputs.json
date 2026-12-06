@@ -352,7 +352,7 @@
       },
       "name": "Me",
       "ir": "Me",
-      "read": "eager",
+      "read": "lazy",
       "table": "me",
       "id": "0xf5d6b843ee761a50",
       "fields": [

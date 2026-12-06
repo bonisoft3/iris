@@ -26,119 +26,15 @@
   },
   "ai": {
     "text": [
-      "browser",
+      "device",
       "cheap",
       "heavy"
     ],
     "image": [
-      "browser",
+      "device",
       "cheap",
       "heavy"
-    ],
-    "targets": {
-      "cloudflare": {
-        "text": {
-          "cheap": {
-            "provider": "google",
-            "model": "gemini-2.5-flash",
-            "params": {
-              "generationConfig": {
-                "thinkingConfig": {
-                  "thinkingBudget": 0
-                }
-              }
-            }
-          },
-          "heavy": {
-            "provider": "google",
-            "model": "gemini-2.5-flash",
-            "params": {
-              "generationConfig": {
-                "thinkingConfig": {
-                  "thinkingBudget": 0
-                }
-              }
-            }
-          }
-        }
-      },
-      "local": {
-        "text": {
-          "cheap": "gemma3:4b",
-          "heavy": "gemma3:12b"
-        },
-        "image": {
-          "cheap": {
-            "model": "sd-turbo-q8_0",
-            "size": "256x256",
-            "steps": 1
-          },
-          "heavy": {
-            "model": "flux1-schnell-q4_k",
-            "size": "384x384",
-            "steps": 2
-          }
-        }
-      },
-      "docker": {
-        "text": {
-          "cheap": "gemma3:4b",
-          "heavy": "gemma3:12b"
-        }
-      },
-      "gcp": {
-        "text": {
-          "cheap": {
-            "provider": "google",
-            "model": "gemini-2.5-flash",
-            "params": {
-              "generationConfig": {
-                "thinkingConfig": {
-                  "thinkingBudget": 0
-                }
-              }
-            }
-          },
-          "heavy": {
-            "provider": "google",
-            "model": "gemini-2.5-flash",
-            "params": {
-              "generationConfig": {
-                "thinkingConfig": {
-                  "thinkingBudget": 0
-                }
-              }
-            }
-          }
-        }
-      },
-      "k8s": {
-        "text": {
-          "cheap": {
-            "provider": "google",
-            "model": "gemini-2.5-flash",
-            "params": {
-              "generationConfig": {
-                "thinkingConfig": {
-                  "thinkingBudget": 0
-                }
-              }
-            }
-          },
-          "heavy": {
-            "provider": "google",
-            "model": "gemini-2.5-flash",
-            "params": {
-              "generationConfig": {
-                "thinkingConfig": {
-                  "thinkingBudget": 0
-                }
-              }
-            }
-          }
-        }
-      }
-    }
+    ]
   },
   "app": "iris",
   "auth": {
@@ -185,6 +81,7 @@
   },
   "read": {
     "app_user": "lazy",
+    "me": "lazy",
     "track_request": "lazy",
     "trash_item": "lazy",
     "trash_item_translation": "lazy",
@@ -490,6 +387,7 @@
           "defaulted": true,
           "name": "user_id",
           "ref": "app_user",
+          "subject": true,
           "type": "uuid",
           "required": true
         },
@@ -604,6 +502,7 @@
           "defaulted": true,
           "name": "user_id",
           "ref": "app_user",
+          "subject": true,
           "type": "uuid",
           "required": true
         },
@@ -877,6 +776,7 @@
           "defaulted": true,
           "name": "user_id",
           "ref": "app_user",
+          "subject": true,
           "type": "uuid",
           "required": true
         },
@@ -915,6 +815,7 @@
           "defaulted": true,
           "name": "user_id",
           "ref": "app_user",
+          "subject": true,
           "type": "uuid",
           "required": true
         },
