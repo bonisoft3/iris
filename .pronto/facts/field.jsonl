@@ -1,0 +1,107 @@
+{"entity":"AppUser","name":"id","type":"uuid","cel":null}
+{"entity":"AppUser","name":"handle","type":"string","cel":"this.size() > 0"}
+{"entity":"AppUser","name":"display_name","type":"string","cel":"this.size() <= 60"}
+{"entity":"AppUser","name":"home_address","type":"string","cel":null}
+{"entity":"AppUser","name":"address_complement","type":"string","cel":null}
+{"entity":"AppUser","name":"phone_number","type":"string","cel":null}
+{"entity":"AppUser","name":"preferred_model","type":"string","cel":"this in ['gemini', 'openai']"}
+{"entity":"AppUser","name":"created_at","type":"timestamp","cel":null}
+{"entity":"Me","name":"id","type":"uuid","cel":null}
+{"entity":"Me","name":"handle","type":"string","cel":"this.size() > 0"}
+{"entity":"TrackRequest","name":"id","type":"uuid","cel":null}
+{"entity":"TrackRequest","name":"user_id","type":"uuid","cel":null}
+{"entity":"TrackRequest","name":"image_url","type":"string","cel":"this.matches('^(https://|data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$|/pictures/[0-9a-f]{64}\\.(jpg|png|webp)$)') && this.size() <= 65536"}
+{"entity":"TrackRequest","name":"model","type":"string","cel":"this in ['gemini', 'openai']"}
+{"entity":"TrackRequest","name":"status","type":"string","cel":"this in ['submitted', 'synced', 'classifying', 'classified', 'failed']"}
+{"entity":"TrackRequest","name":"user_language","type":"string","cel":"this in ['en', 'es', 'pt', 'ru', 'he', 'kk']"}
+{"entity":"TrackRequest","name":"user_city","type":"string","cel":"this.size() <= 80"}
+{"entity":"TrackRequest","name":"latitude","type":"string","cel":"this.size() <= 32"}
+{"entity":"TrackRequest","name":"longitude","type":"string","cel":"this.size() <= 32"}
+{"entity":"TrackRequest","name":"created_at","type":"timestamp","cel":null}
+{"entity":"TrashItem","name":"id","type":"uuid","cel":null}
+{"entity":"TrashItem","name":"request_id","type":"string","cel":"this.size() > 0 && this.size() <= 64"}
+{"entity":"TrashItem","name":"user_id","type":"uuid","cel":null}
+{"entity":"TrashItem","name":"picture","type":"string","cel":"this.matches('^(https://|data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$|/pictures/[0-9a-f]{64}\\.(jpg|png|webp)$)') && this.size() <= 65536"}
+{"entity":"TrashItem","name":"caption","type":"string","cel":"this.trim().size() > 0 && this.size() <= 160"}
+{"entity":"TrashItem","name":"label","type":"string","cel":"this in ['recyclable', 'organic', 'eletronic', 'non_recyclable', 'trash']"}
+{"entity":"TrashItem","name":"label_key","type":"string","cel":"this in ['cat_recyclable', 'cat_organic', 'cat_eletronic', 'cat_non_recyclable', 'cat_trash']"}
+{"entity":"TrashItem","name":"object_material","type":"string","cel":"this.trim().size() > 0 && this.size() <= 160"}
+{"entity":"TrashItem","name":"disposal_instructions","type":"string","cel":"this.trim().size() > 0 && this.size() <= 2000"}
+{"entity":"TrashItem","name":"sub_classifications","type":"string","cel":"this.size() <= 500"}
+{"entity":"TrashItem","name":"price","type":"string","cel":"this.size() <= 64"}
+{"entity":"TrashItem","name":"is_disposal_place","type":"bool","cel":null}
+{"entity":"TrashItem","name":"nearby_recycling_places","type":"string","cel":"this.size() <= 600"}
+{"entity":"TrashItem","name":"tagged_as_inappropriate","type":"bool","cel":null}
+{"entity":"TrashItem","name":"user_language","type":"string","cel":"this in ['en', 'es', 'pt', 'ru', 'he', 'kk']"}
+{"entity":"TrashItem","name":"latitude","type":"string","cel":"this.size() <= 32"}
+{"entity":"TrashItem","name":"longitude","type":"string","cel":"this.size() <= 32"}
+{"entity":"TrashItem","name":"created_at","type":"timestamp","cel":null}
+{"entity":"TrashItem","name":"search_text","type":"string","cel":null}
+{"entity":"TrashItemTranslation","name":"id","type":"uuid","cel":null}
+{"entity":"TrashItemTranslation","name":"item_id","type":"uuid","cel":null}
+{"entity":"TrashItemTranslation","name":"language","type":"string","cel":"this in ['en', 'es', 'pt', 'ru', 'he', 'kk']"}
+{"entity":"TrashItemTranslation","name":"caption","type":"string","cel":"this.trim().size() > 0 && this.size() <= 160"}
+{"entity":"TrashItemTranslation","name":"disposal_instructions","type":"string","cel":"this.trim().size() > 0 && this.size() <= 2000"}
+{"entity":"TrashItemTranslation","name":"created_at","type":"timestamp","cel":null}
+{"entity":"TrashItemTranslation","name":"object_material","type":"string","cel":"this.size() <= 160"}
+{"entity":"TrashItemTranslation","name":"sub_classifications","type":"string","cel":"this.size() <= 500"}
+{"entity":"TrashItemTranslation","name":"price","type":"string","cel":"this.size() <= 64"}
+{"entity":"TrashItemTranslation","name":"nearby_recycling_places","type":"string","cel":"this.size() <= 600"}
+{"entity":"TranslationRequest","name":"id","type":"uuid","cel":null}
+{"entity":"TranslationRequest","name":"item_id","type":"uuid","cel":null}
+{"entity":"TranslationRequest","name":"user_id","type":"uuid","cel":null}
+{"entity":"TranslationRequest","name":"language","type":"string","cel":"this in ['en', 'es', 'pt', 'ru', 'he', 'kk']"}
+{"entity":"TranslationRequest","name":"created_at","type":"timestamp","cel":null}
+{"entity":"DisposalPlace","name":"id","type":"uuid","cel":null}
+{"entity":"DisposalPlace","name":"user_id","type":"uuid","cel":null}
+{"entity":"DisposalPlace","name":"name","type":"string","cel":"this.trim().size() > 0 && this.size() <= 120"}
+{"entity":"DisposalPlace","name":"img_url","type":"string","cel":"this.matches('^(https://|/pictures/[0-9a-f]{64}\\\\.(jpg|png|webp)$)') && this.size() <= 2048"}
+{"entity":"DisposalPlace","name":"material_type","type":"string","cel":"this in ['recyclable', 'organic', 'eletronic', 'non_recyclable', 'trash']"}
+{"entity":"DisposalPlace","name":"material_key","type":"string","cel":"this in ['cat_recyclable', 'cat_organic', 'cat_eletronic', 'cat_non_recyclable', 'cat_trash']"}
+{"entity":"DisposalPlace","name":"address","type":"string","cel":"this.trim().size() > 0 && this.size() <= 240"}
+{"entity":"DisposalPlace","name":"phone_number","type":"string","cel":"this.size() <= 40"}
+{"entity":"DisposalPlace","name":"distance_km","type":"string","cel":"this.size() <= 24"}
+{"entity":"DisposalPlace","name":"latitude","type":"string","cel":"this.size() <= 32"}
+{"entity":"DisposalPlace","name":"longitude","type":"string","cel":"this.size() <= 32"}
+{"entity":"DisposalPlace","name":"created_at","type":"timestamp","cel":null}
+{"entity":"GalleryView","name":"id","type":"string","cel":"this == 'view'"}
+{"entity":"GalleryView","name":"tab","type":"string","cel":"this in ['global', 'my_items']"}
+{"entity":"GalleryView","name":"preview_id","type":"string","cel":"this.size() > 0 && this.size() <= 64"}
+{"entity":"GalleryView","name":"category","type":"string","cel":"this in ['all', 'recyclable', 'organic', 'eletronic', 'non_recyclable', 'trash']"}
+{"entity":"GalleryView","name":"query","type":"string","cel":"this.size() <= 80"}
+{"entity":"DetailView","name":"id","type":"string","cel":"this == 'view'"}
+{"entity":"DetailView","name":"tab","type":"string","cel":"this in ['discard', 'details', 'nearby']"}
+{"entity":"OnboardingStep","name":"id","type":"string","cel":"this == 'step'"}
+{"entity":"OnboardingStep","name":"step","type":"string","cel":"this in ['1', '2', '3']"}
+{"entity":"OnboardingStep","name":"visited","type":"string","cel":"this in ['false', 'true']"}
+{"entity":"ScanDraft","name":"id","type":"string","cel":"this == 'draft'"}
+{"entity":"ScanDraft","name":"image_url","type":"string","cel":"this.matches('^(https://|data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$|/pictures/[0-9a-f]{64}\\\\.(jpg|png|webp|svg)$)') && this.size() <= 65536"}
+{"entity":"ScanDraft","name":"preset_label","type":"string","cel":"this in ['camera_preset_pet', 'camera_preset_organic', 'camera_preset_ewaste', 'camera_preset_ceramic', 'camera_preset_aluminum']"}
+{"entity":"ScanDraft","name":"model","type":"string","cel":"this in ['gemini', 'openai']"}
+{"entity":"ScanDraft","name":"user_city","type":"string","cel":"this.size() <= 80"}
+{"entity":"ScanDraft","name":"segment_region","type":"string","cel":"this in ['center', 'neck', 'base', 'full']"}
+{"entity":"ScanDraft","name":"segment_status","type":"string","cel":"this in ['ready', 'segmented']"}
+{"entity":"ScanDraft","name":"giou_score","type":"string","cel":"this in ['camera_giou_center', 'camera_giou_neck', 'camera_giou_base', 'camera_giou_full']"}
+{"entity":"ScanDraft","name":"bbox_summary","type":"string","cel":"this in ['camera_bbox_center', 'camera_bbox_neck', 'camera_bbox_base', 'camera_bbox_full']"}
+{"entity":"ScanDraft","name":"user_language","type":"string","cel":"this in ['en', 'es', 'pt', 'ru', 'he', 'kk']"}
+{"entity":"LocalizedItem","name":"id","type":"string","cel":"this.size() > 0 && this.size() <= 64"}
+{"entity":"LocalizedItem","name":"locale","type":"string","cel":"this in ['en', 'es', 'pt', 'ru', 'he', 'kk']"}
+{"entity":"LocalizedItem","name":"caption","type":"string","cel":"this.size() <= 160"}
+{"entity":"LocalizedItem","name":"original_caption","type":"string","cel":"this.size() <= 160"}
+{"entity":"LocalizedItem","name":"disposal_instructions","type":"string","cel":"this.size() <= 2000"}
+{"entity":"LocalizedItem","name":"translated","type":"string","cel":"this in ['true', 'false', 'pending', 'failed']"}
+{"entity":"LocalizedItem","name":"object_material","type":"string","cel":"this.size() <= 160"}
+{"entity":"LocalizedItem","name":"sub_classifications","type":"string","cel":"this.size() <= 500"}
+{"entity":"LocalizedItem","name":"price","type":"string","cel":"this.size() <= 64"}
+{"entity":"LocalizedItem","name":"nearby_recycling_places","type":"string","cel":"this.size() <= 600"}
+{"entity":"ClassifyJob","name":"id","type":"uuid","cel":null}
+{"entity":"ClassifyJob","name":"user_id","type":"uuid","cel":null}
+{"entity":"ClassifyJob","name":"image_url","type":"string","cel":"this.size() > 0 && this.size() <= 65536"}
+{"entity":"ClassifyJob","name":"model","type":"string","cel":"this in ['gemini', 'openai']"}
+{"entity":"ClassifyJob","name":"user_language","type":"string","cel":"this in ['en', 'es', 'pt', 'ru', 'he', 'kk']"}
+{"entity":"ClassifyJob","name":"user_city","type":"string","cel":"this.size() <= 80"}
+{"entity":"ClassifyJob","name":"latitude","type":"string","cel":"this.size() <= 32"}
+{"entity":"ClassifyJob","name":"longitude","type":"string","cel":"this.size() <= 32"}
+{"entity":"ClassifyJob","name":"status","type":"string","cel":"this in ['classifying', 'done', 'failed']"}
+{"entity":"ClassifyJob","name":"result_json","type":"string","cel":"this.size() <= 8192"}
+{"entity":"ClassifyJob","name":"created_at","type":"timestamp","cel":null}

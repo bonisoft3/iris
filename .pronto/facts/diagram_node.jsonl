@@ -1,0 +1,27 @@
+{"diagram":1,"id":"login","label":"nav Sign in","shape":"circle","name":null,"kind":null}
+{"diagram":1,"id":"auth","label":"auth (service)","shape":"subroutine","name":"auth","kind":"service"}
+{"diagram":1,"id":"AppUser","label":"AppUser (server)","shape":"cylinder","name":"AppUser","kind":"server"}
+{"diagram":1,"id":"Me","label":"Me (live)","shape":"cylinder","name":"Me","kind":"live"}
+{"diagram":1,"id":"gallery","label":"gallery (screen)","shape":"square","name":"gallery","kind":"screen"}
+{"diagram":1,"id":"gallery_view","label":"gallery_view (handler)","shape":"stadium","name":"gallery_view","kind":"handler"}
+{"diagram":1,"id":"GalleryView","label":"GalleryView (tab)","shape":"cylinder","name":"GalleryView","kind":"tab"}
+{"diagram":1,"id":"TrashItem","label":"TrashItem (live)","shape":"cylinder","name":"TrashItem","kind":"live"}
+{"diagram":1,"id":"TrackRequest","label":"TrackRequest (live)","shape":"cylinder","name":"TrackRequest","kind":"live"}
+{"diagram":1,"id":"detail","label":"detail (screen)","shape":"square","name":"detail","kind":"screen"}
+{"diagram":1,"id":"TrashItemTranslation","label":"TrashItemTranslation (live)","shape":"cylinder","name":"TrashItemTranslation","kind":"live"}
+{"diagram":1,"id":"TranslationRequest","label":"TranslationRequest (server)","shape":"cylinder","name":"TranslationRequest","kind":"server"}
+{"diagram":1,"id":"DisposalPlace","label":"DisposalPlace (live)","shape":"cylinder","name":"DisposalPlace","kind":"live"}
+{"diagram":2,"id":"a","label":"Reader selects specimen preset and AI model on /camera","shape":"square","name":null,"kind":null}
+{"diagram":2,"id":"b","label":"create track_request row; 011 admits owner","shape":"square","name":null,"kind":null}
+{"diagram":2,"id":"T","label":"TrackRequest","shape":"cylinder","name":null,"kind":null}
+{"diagram":2,"id":"c","label":"015_classify_request trigger classifies specimen & marks classified","shape":"square","name":null,"kind":null}
+{"diagram":2,"id":"I","label":"TrashItem","shape":"cylinder","name":null,"kind":null}
+{"diagram":2,"id":"q","label":"camera · gallery","shape":"square","name":null,"kind":null}
+{"diagram":2,"id":"r","label":"validation-error: inline refusal message","shape":"square","name":null,"kind":null}
+{"diagram":3,"id":"a","label":"Reader selects target language on /images/:id and clicks Translate Guide","shape":"square","name":null,"kind":null}
+{"diagram":3,"id":"b","label":"create translation_request row; 011 admits owner","shape":"square","name":null,"kind":null}
+{"diagram":3,"id":"R","label":"TranslationRequest","shape":"cylinder","name":null,"kind":null}
+{"diagram":3,"id":"c","label":"016_translate_item trigger upserts localized caption & disposal instructions","shape":"square","name":null,"kind":null}
+{"diagram":3,"id":"T","label":"TrashItemTranslation","shape":"cylinder","name":null,"kind":null}
+{"diagram":3,"id":"d","label":"detail","shape":"square","name":null,"kind":null}
+{"diagram":3,"id":"r","label":"validation-error: inline refusal message","shape":"square","name":null,"kind":null}

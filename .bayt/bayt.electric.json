@@ -16,9 +16,6 @@
       },
       "iris-migrate": {
         "condition": "service_completed_successfully"
-      },
-      "iris-airlock-upgrade": {
-        "condition": "service_completed_successfully"
       }
     },
     "networks": {
@@ -86,8 +83,7 @@
     },
     "after": {
       "database": "healthy",
-      "migrate": "completed",
-      "airlock-upgrade": "completed"
+      "migrate": "completed"
     },
     "host": true
   },
@@ -185,8 +181,7 @@
       "upClosure": [
         "./.bayt/compose.electric.yaml",
         "./.bayt/compose.database.yaml",
-        "./.bayt/compose.migrate.yaml",
-        "./.bayt/compose.airlock-upgrade.yaml"
+        "./.bayt/compose.migrate.yaml"
       ]
     },
     "outs": {
@@ -216,8 +211,7 @@
       "upClosure": [
         "./.bayt/compose.electric.yaml",
         "./.bayt/compose.database.yaml",
-        "./.bayt/compose.migrate.yaml",
-        "./.bayt/compose.airlock-upgrade.yaml"
+        "./.bayt/compose.migrate.yaml"
       ]
     }
   },
@@ -225,25 +219,21 @@
   "emitsSrcs": false,
   "deps": [
     "database_outs",
-    "migrate_outs",
-    "airlock-upgrade_outs"
+    "migrate_outs"
   ],
   "sameProjectDeps": [
     "database_outs",
-    "migrate_outs",
-    "airlock-upgrade_outs"
+    "migrate_outs"
   ],
   "transitiveDeps": [
     "database_outs",
-    "migrate_outs",
-    "airlock-upgrade_outs"
+    "migrate_outs"
   ],
   "transitiveCrossDeps": [],
   "upClosure": [
     "./.bayt/compose.electric.yaml",
     "./.bayt/compose.database.yaml",
-    "./.bayt/compose.migrate.yaml",
-    "./.bayt/compose.airlock-upgrade.yaml"
+    "./.bayt/compose.migrate.yaml"
   ],
   "chainedDeps": [
     {
@@ -257,15 +247,6 @@
     },
     {
       "name": "migrate_outs",
-      "project": "iris",
-      "dir": ".",
-      "outs": {
-        "globs": [],
-        "exclude": []
-      }
-    },
-    {
-      "name": "airlock-upgrade_outs",
       "project": "iris",
       "dir": ".",
       "outs": {

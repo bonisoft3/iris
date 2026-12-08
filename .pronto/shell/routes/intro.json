@@ -1,0 +1,26 @@
+{
+  "path": "/intro",
+  "screen": "intro",
+  "nav": {
+    "label": "How It Works",
+    "strip": false
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [
+      "shell/handlers/onboarding_step.js"
+    ],
+    "shared": [
+      "shell/shared/chrome.css",
+      "shell/shared/iris.css"
+    ],
+    "html": "shell/screens/intro.html",
+    "css": "shell/screens/intro.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "loading",
+    "populated",
+    "populated-dark"
+  ]
+}

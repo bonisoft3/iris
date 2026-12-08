@@ -1,0 +1,28 @@
+{
+  "path": "/camera",
+  "screen": "camera",
+  "nav": {
+    "key": "nav_camera",
+    "label": "Scan Item"
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [
+      "shell/handlers/localize_content.js",
+      "shell/handlers/scan_draft.js"
+    ],
+    "shared": [
+      "shell/shared/chrome.css",
+      "shell/shared/iris.css"
+    ],
+    "html": "shell/screens/camera.html",
+    "css": "shell/screens/camera.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "loading",
+    "populated",
+    "validation-error",
+    "populated-dark"
+  ]
+}

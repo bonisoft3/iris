@@ -1,0 +1,29 @@
+{
+  "keep": 2,
+  "path": "/images/:id",
+  "screen": "detail",
+  "nav": {
+    "label": "Specimen Detail"
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [
+      "shell/handlers/detail_view.js",
+      "shell/handlers/localize_content.js"
+    ],
+    "shared": [
+      "shell/shared/chrome.css",
+      "shell/shared/iris.css"
+    ],
+    "html": "shell/screens/detail.html",
+    "css": "shell/screens/detail.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "loading",
+    "populated",
+    "empty",
+    "validation-error",
+    "populated-dark"
+  ]
+}

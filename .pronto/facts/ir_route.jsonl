@@ -1,0 +1,6 @@
+{"id":"gallery","route":"/:shelf?"}
+{"id":"detail","route":"/images/:id"}
+{"id":"intro","route":"/intro"}
+{"id":"landing","route":"/lp"}
+{"id":"camera","route":"/camera"}
+{"id":"about","route":"/about"}

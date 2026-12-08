@@ -1,0 +1,119 @@
+{
+  "durability": "live",
+  "fields": [
+    {
+      "defaulted": true,
+      "name": "id",
+      "pk": true,
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "defaulted": true,
+      "name": "user_id",
+      "ref": "app_user",
+      "subject": true,
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMin": 1,
+        "sizeMax": 120
+      },
+      "name": "name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 2048,
+        "regex": "^(https://|/pictures/[0-9a-f]{64}\\.(jpg|png|webp)$)"
+      },
+      "default": "/pictures/a614934e492c15e458ff950a50133af5ff2d73f2b53d7a49598b8e0519cdb23f.jpg",
+      "defaulted": true,
+      "name": "img_url",
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "recyclable",
+        "organic",
+        "eletronic",
+        "non_recyclable",
+        "trash"
+      ],
+      "name": "material_type",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "cat_recyclable",
+      "defaulted": true,
+      "enum": [
+        "cat_recyclable",
+        "cat_organic",
+        "cat_eletronic",
+        "cat_non_recyclable",
+        "cat_trash"
+      ],
+      "name": "material_key",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMin": 1,
+        "sizeMax": 240
+      },
+      "name": "address",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 40
+      },
+      "name": "phone_number",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 24
+      },
+      "default": "0.8 km",
+      "defaulted": true,
+      "name": "distance_km",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "default": "-23.5614",
+      "defaulted": true,
+      "name": "latitude",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "default": "-46.6559",
+      "defaulted": true,
+      "name": "longitude",
+      "type": "string",
+      "required": true
+    },
+    {
+      "defaulted": true,
+      "name": "created_at",
+      "type": "timestamp",
+      "required": true
+    }
+  ]
+}

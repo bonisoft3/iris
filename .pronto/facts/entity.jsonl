@@ -1,0 +1,13 @@
+{"name":"AppUser","table":"app_user","durability":"server"}
+{"name":"Me","table":"me","durability":"live"}
+{"name":"TrackRequest","table":"track_request","durability":"live"}
+{"name":"TrashItem","table":"trash_item","durability":"live"}
+{"name":"TrashItemTranslation","table":"trash_item_translation","durability":"live"}
+{"name":"TranslationRequest","table":"translation_request","durability":"server"}
+{"name":"DisposalPlace","table":"disposal_place","durability":"live"}
+{"name":"GalleryView","table":"gallery_view","durability":"tab"}
+{"name":"DetailView","table":"detail_view","durability":"tab"}
+{"name":"OnboardingStep","table":"onboarding_step","durability":"device"}
+{"name":"ScanDraft","table":"scan_draft","durability":"tab"}
+{"name":"LocalizedItem","table":"localized_item","durability":"tab"}
+{"name":"ClassifyJob","table":"classify_job","durability":"server"}

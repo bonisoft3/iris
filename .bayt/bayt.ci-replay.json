@@ -87,9 +87,26 @@
     "globs": [
       ".bayt/process-compose.yaml",
       ".pronto/cluster.json",
-      "services/database/migrations/**",
       "tests/[r]eplay.json",
-      "tests/[r]eplay/**"
+      "tests/[r]eplay/**",
+      ".pronto/database/migrations/000_extensions.sql",
+      ".pronto/database/migrations/001_roles.sql",
+      ".pronto/database/migrations/002_grants.sql",
+      ".pronto/database/migrations/004_types.sql",
+      ".pronto/database/migrations/007_txid.sql",
+      ".pronto/database/migrations/805_type_aggregates.sql",
+      "services/database/sql/003_rls.sql",
+      "services/database/baseline/005_create_tables.sql",
+      "services/database/baseline/006_policies.sql",
+      "services/database/baseline/008_publication.sql",
+      "services/database/baseline/010_machines.sql",
+      "services/database/sql/013_me_provision.sql",
+      "services/database/sql/014_default_privileges.sql",
+      "services/database/sql/015_classify_request.sql",
+      "services/database/sql/016_translate_item.sql",
+      "services/database/sql/017_owner_writes.sql",
+      "services/database/sql/018_me_readonly.sql",
+      "services/database/sql/020_demo_items.sql"
     ],
     "exclude": []
   },
@@ -138,8 +155,7 @@
         "./.bayt/compose.ci-replay.yaml",
         "./.bayt/compose.database.yaml",
         "./.bayt/compose.setup.yaml",
-        "./.bayt/compose.migrate.yaml",
-        "./.bayt/compose.airlock-upgrade.yaml"
+        "./.bayt/compose.migrate.yaml"
       ]
     },
     "outs": {
@@ -170,8 +186,7 @@
         "./.bayt/compose.ci-replay.yaml",
         "./.bayt/compose.database.yaml",
         "./.bayt/compose.setup.yaml",
-        "./.bayt/compose.migrate.yaml",
-        "./.bayt/compose.airlock-upgrade.yaml"
+        "./.bayt/compose.migrate.yaml"
       ]
     },
     "srcs": {
@@ -187,35 +202,34 @@
         "globs": [
           ".bayt/process-compose.yaml",
           ".pronto/cluster.json",
-          "services/database/migrations/**",
           "tests/[r]eplay.json",
           "tests/[r]eplay/**",
-          "services/database/migrations/000_extensions.sql",
-          "services/database/migrations/001_roles.sql",
-          "services/database/migrations/002_grants.sql",
-          "services/database/migrations/004_types.sql",
-          "services/database/migrations/007_txid.sql",
-          "services/database/migrations/805_type_aggregates.sql",
-          "services/database/migrations/003_rls.sql",
-          "services/database/migrations/005_create_tables.sql",
-          "services/database/migrations/006_policies.sql",
-          "services/database/migrations/008_publication.sql",
-          "services/database/migrations/010_machines.sql",
-          "services/database/migrations/013_me_provision.sql",
-          "services/database/migrations/014_default_privileges.sql",
-          "services/database/migrations/015_classify_request.sql",
-          "services/database/migrations/016_translate_item.sql",
-          "services/database/migrations/017_owner_writes.sql",
-          "services/database/migrations/018_me_readonly.sql",
-          "services/database/migrations/020_demo_items.sql",
+          ".pronto/database/migrations/000_extensions.sql",
+          ".pronto/database/migrations/001_roles.sql",
+          ".pronto/database/migrations/002_grants.sql",
+          ".pronto/database/migrations/004_types.sql",
+          ".pronto/database/migrations/007_txid.sql",
+          ".pronto/database/migrations/805_type_aggregates.sql",
+          "services/database/sql/003_rls.sql",
+          "services/database/baseline/005_create_tables.sql",
+          "services/database/baseline/006_policies.sql",
+          "services/database/baseline/008_publication.sql",
+          "services/database/baseline/010_machines.sql",
+          "services/database/sql/013_me_provision.sql",
+          "services/database/sql/014_default_privileges.sql",
+          "services/database/sql/015_classify_request.sql",
+          "services/database/sql/016_translate_item.sql",
+          "services/database/sql/017_owner_writes.sql",
+          "services/database/sql/018_me_readonly.sql",
+          "services/database/sql/020_demo_items.sql",
           "[m]ise.toml",
           "[.]mise.toml",
           "[m]ise.lock",
           "[.]tool-versions",
           "[m]ise.local.toml",
-          "services/database/pgroll/20261114_ugc_translation.json",
-          "services/database/pgroll/20261122_machines.json",
-          "services/database/pgroll/20261202_anon_public_select.json"
+          ".pronto/database/pgroll/20261114_ugc_translation.json",
+          ".pronto/database/pgroll/20261122_machines.json",
+          ".pronto/database/pgroll/20261202_anon_public_select.json"
         ],
         "exclude": []
       },
@@ -234,24 +248,24 @@
           "dir": ".",
           "outs": {
             "globs": [
-              "services/database/migrations/000_extensions.sql",
-              "services/database/migrations/001_roles.sql",
-              "services/database/migrations/002_grants.sql",
-              "services/database/migrations/004_types.sql",
-              "services/database/migrations/007_txid.sql",
-              "services/database/migrations/805_type_aggregates.sql",
-              "services/database/migrations/003_rls.sql",
-              "services/database/migrations/005_create_tables.sql",
-              "services/database/migrations/006_policies.sql",
-              "services/database/migrations/008_publication.sql",
-              "services/database/migrations/010_machines.sql",
-              "services/database/migrations/013_me_provision.sql",
-              "services/database/migrations/014_default_privileges.sql",
-              "services/database/migrations/015_classify_request.sql",
-              "services/database/migrations/016_translate_item.sql",
-              "services/database/migrations/017_owner_writes.sql",
-              "services/database/migrations/018_me_readonly.sql",
-              "services/database/migrations/020_demo_items.sql"
+              ".pronto/database/migrations/000_extensions.sql",
+              ".pronto/database/migrations/001_roles.sql",
+              ".pronto/database/migrations/002_grants.sql",
+              ".pronto/database/migrations/004_types.sql",
+              ".pronto/database/migrations/007_txid.sql",
+              ".pronto/database/migrations/805_type_aggregates.sql",
+              "services/database/sql/003_rls.sql",
+              "services/database/baseline/005_create_tables.sql",
+              "services/database/baseline/006_policies.sql",
+              "services/database/baseline/008_publication.sql",
+              "services/database/baseline/010_machines.sql",
+              "services/database/sql/013_me_provision.sql",
+              "services/database/sql/014_default_privileges.sql",
+              "services/database/sql/015_classify_request.sql",
+              "services/database/sql/016_translate_item.sql",
+              "services/database/sql/017_owner_writes.sql",
+              "services/database/sql/018_me_readonly.sql",
+              "services/database/sql/020_demo_items.sql"
             ],
             "exclude": []
           }
@@ -277,9 +291,9 @@
           "dir": ".",
           "outs": {
             "globs": [
-              "services/database/pgroll/20261114_ugc_translation.json",
-              "services/database/pgroll/20261122_machines.json",
-              "services/database/pgroll/20261202_anon_public_select.json"
+              ".pronto/database/pgroll/20261114_ugc_translation.json",
+              ".pronto/database/pgroll/20261122_machines.json",
+              ".pronto/database/pgroll/20261202_anon_public_select.json"
             ],
             "exclude": []
           }
@@ -295,8 +309,7 @@
         "./.bayt/compose.ci-replay.yaml",
         "./.bayt/compose.database.yaml",
         "./.bayt/compose.setup.yaml",
-        "./.bayt/compose.migrate.yaml",
-        "./.bayt/compose.airlock-upgrade.yaml"
+        "./.bayt/compose.migrate.yaml"
       ]
     }
   },
@@ -321,16 +334,14 @@
     "database",
     "setup",
     "migrate",
-    "database_outs",
-    "airlock-upgrade_outs"
+    "database_outs"
   ],
   "transitiveCrossDeps": [],
   "upClosure": [
     "./.bayt/compose.ci-replay.yaml",
     "./.bayt/compose.database.yaml",
     "./.bayt/compose.setup.yaml",
-    "./.bayt/compose.migrate.yaml",
-    "./.bayt/compose.airlock-upgrade.yaml"
+    "./.bayt/compose.migrate.yaml"
   ],
   "chainedDeps": [
     {
@@ -368,15 +379,6 @@
         "globs": [],
         "exclude": []
       }
-    },
-    {
-      "name": "airlock-upgrade_outs",
-      "project": "iris",
-      "dir": ".",
-      "outs": {
-        "globs": [],
-        "exclude": []
-      }
     }
   ],
   "cmds": [
@@ -385,9 +387,26 @@
         "globs": [
           ".bayt/process-compose.yaml",
           ".pronto/cluster.json",
-          "services/database/migrations/**",
           "tests/[r]eplay.json",
-          "tests/[r]eplay/**"
+          "tests/[r]eplay/**",
+          ".pronto/database/migrations/000_extensions.sql",
+          ".pronto/database/migrations/001_roles.sql",
+          ".pronto/database/migrations/002_grants.sql",
+          ".pronto/database/migrations/004_types.sql",
+          ".pronto/database/migrations/007_txid.sql",
+          ".pronto/database/migrations/805_type_aggregates.sql",
+          "services/database/sql/003_rls.sql",
+          "services/database/baseline/005_create_tables.sql",
+          "services/database/baseline/006_policies.sql",
+          "services/database/baseline/008_publication.sql",
+          "services/database/baseline/010_machines.sql",
+          "services/database/sql/013_me_provision.sql",
+          "services/database/sql/014_default_privileges.sql",
+          "services/database/sql/015_classify_request.sql",
+          "services/database/sql/016_translate_item.sql",
+          "services/database/sql/017_owner_writes.sql",
+          "services/database/sql/018_me_readonly.sql",
+          "services/database/sql/020_demo_items.sql"
         ],
         "exclude": [],
         "defaultGlobs": null,

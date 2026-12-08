@@ -1,0 +1,6 @@
+{"id":"about","route":"/about","where":"screens.about"}
+{"id":"camera","route":"/camera","where":"screens.camera"}
+{"id":"detail","route":"/images/:id","where":"screens.detail"}
+{"id":"gallery","route":"/:shelf?","where":"screens.gallery"}
+{"id":"intro","route":"/intro","where":"screens.intro"}
+{"id":"landing","route":"/lp","where":"screens.landing"}

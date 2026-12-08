@@ -5,77 +5,12 @@ include:
   - ./compose.bayt.ports.yaml
   required: false
 services:
-  release-docker:
+  airlock-mesh:
     extends:
-      file: ./compose.release-docker.yaml
-      service: iris-release-docker
+      file: ./compose.airlock-mesh.yaml
+      service: iris-airlock-mesh
     profiles:
-    - release-docker
-    scale: 1
-  ci-replay:
-    extends:
-      file: ./compose.ci-replay.yaml
-      service: iris-ci-replay
-    profiles:
-    - ci-replay
-  setup:
-    extends:
-      file: ./compose.setup.yaml
-      service: iris-setup
-    profiles:
-    - setup
-    scale: 1
-  lint:
-    extends:
-      file: ./compose.lint.yaml
-      service: iris-lint
-    profiles:
-    - lint
-  generate:
-    extends:
-      file: ./compose.generate.yaml
-      service: iris-generate
-    profiles:
-    - generate
-  build:
-    extends:
-      file: ./compose.build.yaml
-      service: iris-build
-    profiles:
-    - build
-  test:
-    extends:
-      file: ./compose.test.yaml
-      service: iris-test
-    profiles:
-    - test
-  launch:
-    extends:
-      file: ./compose.launch.yaml
-      service: iris-launch
-    profiles:
-    - launch
-    scale: 1
-  integrate:
-    extends:
-      file: ./compose.integrate.yaml
-      service: iris-integrate
-    profiles:
-    - integrate
-    scale: 1
-  ci-visual:
-    extends:
-      file: ./compose.ci-visual.yaml
-      service: iris-ci-visual
-    profiles:
-    - ci-visual
-    scale: 1
-  ci:
-    extends:
-      file: ./compose.ci.yaml
-      service: iris-ci
-    profiles:
-    - ci
+    - airlock-mesh
     scale: 1
   airlock:
     extends:
@@ -84,34 +19,6 @@ services:
     profiles:
     - airlock
     scale: 1
-  tsbifrost:
-    extends:
-      file: ./compose.tsbifrost.yaml
-      service: iris-tsbifrost
-    profiles:
-    - tsbifrost
-    scale: 1
-  database:
-    extends:
-      file: ./compose.database.yaml
-      service: iris-database
-    profiles:
-    - database
-    scale: 1
-  migrate:
-    extends:
-      file: ./compose.migrate.yaml
-      service: iris-migrate
-    profiles:
-    - migrate
-    scale: 1
-  airlock-upgrade:
-    extends:
-      file: ./compose.airlock-upgrade.yaml
-      service: iris-airlock-upgrade
-    profiles:
-    - airlock-upgrade
-    scale: 1
   auth:
     extends:
       file: ./compose.auth.yaml
@@ -119,26 +26,18 @@ services:
     profiles:
     - auth
     scale: 1
-  ticker:
+  build:
     extends:
-      file: ./compose.ticker.yaml
-      service: iris-ticker
+      file: ./compose.build.yaml
+      service: iris-build
     profiles:
-    - ticker
-    scale: 1
-  clock:
+    - build
+  caddy:
     extends:
-      file: ./compose.clock.yaml
-      service: iris-clock
+      file: ./compose.caddy.yaml
+      service: iris-caddy
     profiles:
-    - clock
-    scale: 1
-  airlock-mesh:
-    extends:
-      file: ./compose.airlock-mesh.yaml
-      service: iris-airlock-mesh
-    profiles:
-    - airlock-mesh
+    - caddy
     scale: 1
   check-ledger:
     extends:
@@ -154,12 +53,100 @@ services:
     profiles:
     - ci-ledger
     scale: 1
-  caddy:
+  ci-replay:
     extends:
-      file: ./compose.caddy.yaml
-      service: iris-caddy
+      file: ./compose.ci-replay.yaml
+      service: iris-ci-replay
     profiles:
-    - caddy
+    - ci-replay
+  ci-visual:
+    extends:
+      file: ./compose.ci-visual.yaml
+      service: iris-ci-visual
+    profiles:
+    - ci-visual
+    scale: 1
+  ci:
+    extends:
+      file: ./compose.ci.yaml
+      service: iris-ci
+    profiles:
+    - ci
+    scale: 1
+  clock:
+    extends:
+      file: ./compose.clock.yaml
+      service: iris-clock
+    profiles:
+    - clock
+    scale: 1
+  crud:
+    extends:
+      file: ./compose.crud.yaml
+      service: iris-crud
+    profiles:
+    - crud
+    scale: 1
+  database:
+    extends:
+      file: ./compose.database.yaml
+      service: iris-database
+    profiles:
+    - database
+    scale: 1
+  electric:
+    extends:
+      file: ./compose.electric.yaml
+      service: iris-electric
+    profiles:
+    - electric
+    scale: 1
+  generate:
+    extends:
+      file: ./compose.generate.yaml
+      service: iris-generate
+    profiles:
+    - generate
+  integrate:
+    extends:
+      file: ./compose.integrate.yaml
+      service: iris-integrate
+    profiles:
+    - integrate
+    scale: 1
+  launch:
+    extends:
+      file: ./compose.launch.yaml
+      service: iris-launch
+    profiles:
+    - launch
+    scale: 1
+  lint:
+    extends:
+      file: ./compose.lint.yaml
+      service: iris-lint
+    profiles:
+    - lint
+  migrate:
+    extends:
+      file: ./compose.migrate.yaml
+      service: iris-migrate
+    profiles:
+    - migrate
+    scale: 1
+  release-docker:
+    extends:
+      file: ./compose.release-docker.yaml
+      service: iris-release-docker
+    profiles:
+    - release-docker
+    scale: 1
+  served-release:
+    extends:
+      file: ./compose.served-release.yaml
+      service: iris-served-release
+    profiles:
+    - served-release
     scale: 1
   served-source:
     extends:
@@ -175,12 +162,12 @@ services:
     profiles:
     - served
     scale: 1
-  served-release:
+  setup:
     extends:
-      file: ./compose.served-release.yaml
-      service: iris-served-release
+      file: ./compose.setup.yaml
+      service: iris-setup
     profiles:
-    - served-release
+    - setup
     scale: 1
   smollm3:
     extends:
@@ -189,17 +176,23 @@ services:
     profiles:
     - smollm3
     scale: 1
-  crud:
+  test:
     extends:
-      file: ./compose.crud.yaml
-      service: iris-crud
+      file: ./compose.test.yaml
+      service: iris-test
     profiles:
-    - crud
+    - test
+  ticker:
+    extends:
+      file: ./compose.ticker.yaml
+      service: iris-ticker
+    profiles:
+    - ticker
     scale: 1
-  electric:
+  tsbifrost:
     extends:
-      file: ./compose.electric.yaml
-      service: iris-electric
+      file: ./compose.tsbifrost.yaml
+      service: iris-tsbifrost
     profiles:
-    - electric
+    - tsbifrost
     scale: 1

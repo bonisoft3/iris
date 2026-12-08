@@ -1,0 +1,6 @@
+{"path":"effects/classify-waste.js","completion":"exports","role":"effect"}
+{"path":"shell/handlers/detail_view.js","completion":"arrow","role":"handler"}
+{"path":"shell/handlers/gallery_view.js","completion":"arrow","role":"handler"}
+{"path":"shell/handlers/localize_content.js","completion":"arrow","role":"handler"}
+{"path":"shell/handlers/onboarding_step.js","completion":"arrow","role":"handler"}
+{"path":"shell/handlers/scan_draft.js","completion":"arrow","role":"handler"}

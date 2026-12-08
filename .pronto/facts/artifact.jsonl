@@ -1,0 +1,17 @@
+{"path":"program.cue","sha256":"e0c3cb442fe7fb444397a02fdf1e5182ad3382a5c46c5c91009cd7953343343a","derived":false}
+{"path":"DESIGN.md","sha256":"d37d503b85a9c2a7fb8930e8679d3c6bedd0e1ecf1f5ee36a3b8090f8ba5fae2","derived":false}
+{"path":"ir.html","sha256":"c0b36a8d75d2090a6988cdb7a083b0cc4a9b789fd125882c225df22692d59979","derived":false}
+{"path":"acceptance.md","sha256":"29aad532469e51d7bcd00673e66dc58af2cb34009090388ccdb1da66cc3755ce","derived":false}
+{"path":".pronto/cel.json","sha256":"33e03a7a98b240535d824d48fd14003471f7b47dd260e100672d0cf1d59b272d","derived":true}
+{"path":"program_cel.cue","sha256":"5b69cd718be864f7f6164e88ff06ac813101849a321a928fbb89e862e865dd7f","derived":true}
+{"path":"program_derived.cue","sha256":"4fbe76621728e374873b8f49ecc5937309e279f1ab006cec68110862604a2e08","derived":true}
+{"path":"effects/classify-waste.js","sha256":"159fff360c434dfac3d79363f43443e8c1b67f9bddde2f01c08f03b93024f061","derived":false}
+{"path":"shell/screens/about.css","sha256":"10bddb48e2829c89f1bf4b6e06fb50010a8c2b67e5ec92f05a760fc2130c1719","derived":false}
+{"path":"shell/screens/camera.css","sha256":"6c3fde10f7c846626363771ab547a7c2725a2b2c37e124db69b505f640615170","derived":false}
+{"path":"shell/screens/detail.css","sha256":"495d43d86569f221c46c37fc9ba86fe645f2ce13d4904eafe3d6759d19d1623c","derived":false}
+{"path":"shell/screens/gallery.css","sha256":"0ba33728e283eb82e30dab056bdaa08099d80dfea051357ddfafe1ad8a120f40","derived":false}
+{"path":"shell/screens/intro.css","sha256":"a042dca631708ed5647095384e05c4f4dedda11cf80df6a01349d2ce8394210b","derived":false}
+{"path":"shell/screens/landing.css","sha256":"e3ad830402e7dfd7fdea5a4dc4edd055c6faf5b6250c735f355ee73105cca618","derived":false}
+{"path":"shell/shared/chrome.css","sha256":"6170459629efd3f25848396b27cbce5cf8d932b5d2338aee7fdf1bf7f3d33111","derived":false}
+{"path":"shell/shared/iris.css","sha256":"f354accab304d1ea756f4e80c126e79cccb78d75ed91f9ee2ef2fd39caf30f87","derived":false}
+{"path":"shell/design.css","sha256":"f7528847e18eaddd552639a1826c894696aed1f9962ae993ecc4dd62ca446275","derived":true}

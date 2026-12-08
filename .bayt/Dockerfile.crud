@@ -22,4 +22,3 @@ FROM scratch AS crud_bayt
 COPY --from=crud_bayt_ctxs /monorepo /monorepo
 COPY --from=iris-database_bayt /monorepo /monorepo
 COPY --from=iris-migrate_bayt /monorepo /monorepo
-COPY --from=iris-airlock-upgrade_bayt /monorepo /monorepo

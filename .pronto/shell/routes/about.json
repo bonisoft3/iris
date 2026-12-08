@@ -1,0 +1,24 @@
+{
+  "path": "/about",
+  "screen": "about",
+  "nav": {
+    "key": "nav_about",
+    "label": "About"
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [],
+    "shared": [
+      "shell/shared/chrome.css",
+      "shell/shared/iris.css"
+    ],
+    "html": "shell/screens/about.html",
+    "css": "shell/screens/about.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "loading",
+    "populated",
+    "populated-dark"
+  ]
+}

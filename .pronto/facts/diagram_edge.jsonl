@@ -1,0 +1,29 @@
+{"diagram":1,"source":"login","target":"auth","stroke":"normal","label":"passkey, Google or lazy guest"}
+{"diagram":1,"source":"auth","target":"AppUser","stroke":"normal","label":"mints (id, handle)"}
+{"diagram":1,"source":"AppUser","target":"Me","stroke":"normal","label":"013 trigger"}
+{"diagram":1,"source":"auth","target":"gallery","stroke":"normal","label":"JWT role app_user"}
+{"diagram":1,"source":"gallery","target":"gallery_view","stroke":"normal","label":"tab & preview clicks"}
+{"diagram":1,"source":"gallery_view","target":"GalleryView","stroke":"normal","label":"patches tab, preview_id"}
+{"diagram":1,"source":"gallery","target":"GalleryView","stroke":"dotted","label":"reads active tab & preview_id"}
+{"diagram":1,"source":"gallery","target":"TrashItem","stroke":"dotted","label":"public specimens newest first"}
+{"diagram":1,"source":"gallery","target":"Me","stroke":"dotted","label":"ownership probe"}
+{"diagram":1,"source":"gallery","target":"TrackRequest","stroke":"dotted","label":"scan phase track"}
+{"diagram":1,"source":"detail","target":"TrashItem","stroke":"dotted","label":"one specimen by id"}
+{"diagram":1,"source":"detail","target":"AppUser","stroke":"dotted","label":"contributor by user_id"}
+{"diagram":1,"source":"TrackRequest","target":"TrashItem","stroke":"dotted","label":"request_id"}
+{"diagram":1,"source":"TrashItem","target":"TrashItemTranslation","stroke":"dotted","label":"item_id"}
+{"diagram":1,"source":"TranslationRequest","target":"TrashItem","stroke":"dotted","label":"item_id"}
+{"diagram":1,"source":"DisposalPlace","target":"AppUser","stroke":"dotted","label":"user_id"}
+{"diagram":2,"source":"a","target":"b","stroke":"normal","label":""}
+{"diagram":2,"source":"b","target":"T","stroke":"normal","label":""}
+{"diagram":2,"source":"T","target":"c","stroke":"normal","label":""}
+{"diagram":2,"source":"c","target":"I","stroke":"normal","label":""}
+{"diagram":2,"source":"T","target":"q","stroke":"dotted","label":"live queue updates on /camera and /"}
+{"diagram":2,"source":"I","target":"q","stroke":"dotted","label":"promoted specimen appears in My Items and Global gallery"}
+{"diagram":2,"source":"b","target":"r","stroke":"normal","label":"blank city or invalid model"}
+{"diagram":3,"source":"a","target":"b","stroke":"normal","label":""}
+{"diagram":3,"source":"b","target":"R","stroke":"normal","label":""}
+{"diagram":3,"source":"R","target":"c","stroke":"normal","label":""}
+{"diagram":3,"source":"c","target":"T","stroke":"normal","label":""}
+{"diagram":3,"source":"T","target":"d","stroke":"dotted","label":"localized guide appears immediately on How to Discard tab"}
+{"diagram":3,"source":"b","target":"r","stroke":"normal","label":"invalid language"}

@@ -1,0 +1,8 @@
+{"entity":"AppUser","table":"app_user","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
+{"entity":"Me","table":"me","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
+{"entity":"TrackRequest","table":"track_request","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
+{"entity":"TrashItem","table":"trash_item","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
+{"entity":"TrashItemTranslation","table":"trash_item_translation","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
+{"entity":"TranslationRequest","table":"translation_request","mode":"eager","reason":"no screen reads it"}
+{"entity":"DisposalPlace","table":"disposal_place","mode":"lazy","reason":"each active query demands its own subset or complete snapshot"}
+{"entity":"ClassifyJob","table":"classify_job","mode":"eager","reason":"no screen reads it"}

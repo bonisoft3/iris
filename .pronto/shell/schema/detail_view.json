@@ -1,0 +1,26 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "enum": [
+        "view"
+      ],
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "discard",
+      "defaulted": true,
+      "enum": [
+        "discard",
+        "details",
+        "nearby"
+      ],
+      "name": "tab",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

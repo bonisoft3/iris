@@ -1,0 +1,61 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "enum": [
+        "view"
+      ],
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "global",
+      "defaulted": true,
+      "enum": [
+        "global",
+        "my_items"
+      ],
+      "name": "tab",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMin": 1,
+        "sizeMax": 64
+      },
+      "default": "cc000000-0000-4000-8000-000000000001",
+      "defaulted": true,
+      "name": "preview_id",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "all",
+      "defaulted": true,
+      "enum": [
+        "all",
+        "recyclable",
+        "organic",
+        "eletronic",
+        "non_recyclable",
+        "trash"
+      ],
+      "name": "category",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 80
+      },
+      "default": "",
+      "defaulted": true,
+      "name": "query",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

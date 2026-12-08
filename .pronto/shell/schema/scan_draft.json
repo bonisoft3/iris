@@ -1,0 +1,125 @@
+{
+  "durability": "tab",
+  "fields": [
+    {
+      "enum": [
+        "draft"
+      ],
+      "name": "id",
+      "pk": true,
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 65536,
+        "regex": "^(https://|data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$|/pictures/[0-9a-f]{64}\\.(jpg|png|webp|svg)$)"
+      },
+      "default": "/pictures/aab36d5a8153cdf5533467fffdb0fa843ed0db87f46bbd19f0f634eb2fde11fc.jpg",
+      "defaulted": true,
+      "name": "image_url",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "camera_preset_pet",
+      "defaulted": true,
+      "enum": [
+        "camera_preset_pet",
+        "camera_preset_organic",
+        "camera_preset_ewaste",
+        "camera_preset_ceramic",
+        "camera_preset_aluminum"
+      ],
+      "name": "preset_label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "gemini",
+      "defaulted": true,
+      "enum": [
+        "gemini",
+        "openai"
+      ],
+      "name": "model",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 80
+      },
+      "default": "São Paulo",
+      "defaulted": true,
+      "name": "user_city",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "center",
+      "defaulted": true,
+      "enum": [
+        "center",
+        "neck",
+        "base",
+        "full"
+      ],
+      "name": "segment_region",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "ready",
+      "defaulted": true,
+      "enum": [
+        "ready",
+        "segmented"
+      ],
+      "name": "segment_status",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "camera_giou_center",
+      "defaulted": true,
+      "enum": [
+        "camera_giou_center",
+        "camera_giou_neck",
+        "camera_giou_base",
+        "camera_giou_full"
+      ],
+      "name": "giou_score",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "camera_bbox_center",
+      "defaulted": true,
+      "enum": [
+        "camera_bbox_center",
+        "camera_bbox_neck",
+        "camera_bbox_base",
+        "camera_bbox_full"
+      ],
+      "name": "bbox_summary",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "en",
+      "defaulted": true,
+      "enum": [
+        "en",
+        "es",
+        "pt",
+        "ru",
+        "he",
+        "kk"
+      ],
+      "name": "user_language",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

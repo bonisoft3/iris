@@ -4,9 +4,8 @@ services:
     build:
       additional_contexts:
         iris-database: service:iris-database
-        iris-airlock-upgrade: service:iris-airlock-upgrade
         libraries_mecha-database-image: >-
-          ${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-database:0.47.0@sha256:b3f42791f415a83142f226212c2e60da826601a392b59b79a826e7437f1b20df}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-database-image}
+          ${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-database:0.51.0@sha256:d07c2397d48d828f73f19688ed73f7b52e08c240959e18b8733686e6f2315cd2}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-database-image}
       context: ".."
       dockerfile: .bayt/Dockerfile.migrate
       target: migrate
@@ -21,8 +20,6 @@ services:
       iris-database:
         condition: service_healthy
         restart: true
-      iris-airlock-upgrade:
-        condition: service_completed_successfully
     environment:
       DATABASE_URL: >-
         postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@database:5432/${POSTGRES_DB:-iris}?sslmode=disable
@@ -35,7 +32,6 @@ services:
     build:
       additional_contexts:
         iris-database_bayt: service:iris-database_bayt
-        iris-airlock-upgrade_bayt: service:iris-airlock-upgrade_bayt
       context: ".."
       dockerfile: .bayt/Dockerfile.migrate
       target: migrate_bayt

@@ -1,0 +1,174 @@
+{
+  "durability": "live",
+  "fields": [
+    {
+      "defaulted": true,
+      "name": "id",
+      "pk": true,
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMin": 1,
+        "sizeMax": 64
+      },
+      "name": "request_id",
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    {
+      "defaulted": true,
+      "name": "user_id",
+      "ref": "app_user",
+      "subject": true,
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 65536,
+        "regex": "^(https://|data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$|/pictures/[0-9a-f]{64}\\.(jpg|png|webp)$)"
+      },
+      "name": "picture",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMin": 1,
+        "sizeMax": 160
+      },
+      "name": "caption",
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "recyclable",
+        "organic",
+        "eletronic",
+        "non_recyclable",
+        "trash"
+      ],
+      "name": "label",
+      "type": "string",
+      "required": true
+    },
+    {
+      "enum": [
+        "cat_recyclable",
+        "cat_organic",
+        "cat_eletronic",
+        "cat_non_recyclable",
+        "cat_trash"
+      ],
+      "name": "label_key",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMin": 1,
+        "sizeMax": 160
+      },
+      "name": "object_material",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMin": 1,
+        "sizeMax": 2000
+      },
+      "name": "disposal_instructions",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 500
+      },
+      "name": "sub_classifications",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "name": "price",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": false,
+      "defaulted": true,
+      "name": "is_disposal_place",
+      "type": "bool",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 600
+      },
+      "name": "nearby_recycling_places",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": false,
+      "defaulted": true,
+      "name": "tagged_as_inappropriate",
+      "type": "bool",
+      "required": true
+    },
+    {
+      "default": "en",
+      "defaulted": true,
+      "enum": [
+        "en",
+        "es",
+        "pt",
+        "ru",
+        "he",
+        "kk"
+      ],
+      "name": "user_language",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "default": "-23.5614",
+      "defaulted": true,
+      "name": "latitude",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "default": "-46.6559",
+      "defaulted": true,
+      "name": "longitude",
+      "type": "string",
+      "required": true
+    },
+    {
+      "defaulted": true,
+      "name": "created_at",
+      "type": "timestamp",
+      "required": true
+    },
+    {
+      "name": "search_text",
+      "type": "string",
+      "required": true
+    }
+  ]
+}

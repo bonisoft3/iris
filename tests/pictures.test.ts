@@ -25,7 +25,7 @@ async function sha256Hex(bytes: Uint8Array<ArrayBuffer>): Promise<string> {
 Deno.test("pictures: every referenced /pictures/ path exists and hashes to its sha256 filename", async () => {
   const sources = [
     "services/database/sql/020_demo_items.sql",
-    "services/database/sql/011_owner_writes.sql",
+    "services/database/sql/017_owner_writes.sql",
     "services/database/sql/015_classify_request.sql",
     "program.cue",
   ];
@@ -78,17 +78,15 @@ Deno.test("pictures: assets/manifest.json and pictures/ are in 1-to-1 bijection"
   }
 });
 
-Deno.test("pictures: the two copies of 020_demo_items.sql agree", async () => {
-  assertEquals(
-    await read("services/database/migrations/020_demo_items.sql"),
-    await read("services/database/sql/020_demo_items.sql"),
-  );
+Deno.test("pictures: shell.json registers 020_demo_items.sql directly without a duplicate copy", async () => {
+  const shell = JSON.parse(await read(".pronto/shell/index.json")) as { migrations: string[] };
+  assertEquals(shell.migrations.includes("services/database/sql/020_demo_items.sql"), true);
 });
 
 Deno.test("pictures: the ladder serves every image that ir.html and journal.html embed", async () => {
-  const bayt = await read("bayt.json");
+  const served = await read(".pronto/bayt/targets/caddy.json");
   const servedDocs = new Set<string>();
-  for (const m of bayt.matchAll(/"\/srv\/docs\/([^"]+)"/g)) {
+  for (const m of served.matchAll(/"\/srv\/docs\/([^"]+)"/g)) {
     servedDocs.add(m[1]);
   }
   for (const page of ["ir.html", "journal.html"]) {

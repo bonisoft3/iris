@@ -105,7 +105,7 @@ code: pronto.#App & {
 	}
 
 	state: rawMigrations: [
-		{name: "003_rls.sql", src: "services/database/sql/003_rls.txt"},
+		{name: "003_rls.sql", src: "services/database/sql/003_rls.sql"},
 		// As deployed before atomic RLS DDL (#2444); live directories check its digest.
 		{name: "005_create_tables.sql", src: "services/database/baseline/005_create_tables.sql"},
 		// As production applied them; 20261202_anon_public_select carries them forward.
@@ -117,8 +117,8 @@ code: pronto.#App & {
 		{name: "014_default_privileges.sql", src: "services/database/sql/014_default_privileges.sql"},
 		{name: "015_classify_request.sql", src: "services/database/sql/015_classify_request.sql"},
 		{name: "016_translate_item.sql", src: "services/database/sql/016_translate_item.sql"},
-		{name: "017_owner_writes.sql", src: "services/database/sql/011_owner_writes.sql"},
-		{name: "018_me_readonly.sql", src: "services/database/sql/012_me_readonly.sql"},
+		{name: "017_owner_writes.sql", src: "services/database/sql/017_owner_writes.sql"},
+		{name: "018_me_readonly.sql", src: "services/database/sql/018_me_readonly.sql"},
 		{name: "020_demo_items.sql", src: "services/database/sql/020_demo_items.sql"},
 	]
 

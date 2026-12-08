@@ -1,0 +1,105 @@
+{
+  "durability": "live",
+  "fields": [
+    {
+      "defaulted": true,
+      "name": "id",
+      "pk": true,
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "defaulted": true,
+      "name": "user_id",
+      "ref": "app_user",
+      "subject": true,
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 65536,
+        "regex": "^(https://|data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$|/pictures/[0-9a-f]{64}\\.(jpg|png|webp)$)"
+      },
+      "name": "image_url",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "gemini",
+      "defaulted": true,
+      "enum": [
+        "gemini",
+        "openai"
+      ],
+      "name": "model",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "submitted",
+      "defaulted": true,
+      "enum": [
+        "submitted",
+        "synced",
+        "classifying",
+        "classified",
+        "failed"
+      ],
+      "name": "status",
+      "type": "string",
+      "required": true
+    },
+    {
+      "default": "en",
+      "defaulted": true,
+      "enum": [
+        "en",
+        "es",
+        "pt",
+        "ru",
+        "he",
+        "kk"
+      ],
+      "name": "user_language",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 80
+      },
+      "default": "São Paulo",
+      "defaulted": true,
+      "name": "user_city",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "default": "-23.5614",
+      "defaulted": true,
+      "name": "latitude",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 32
+      },
+      "default": "-46.6559",
+      "defaulted": true,
+      "name": "longitude",
+      "type": "string",
+      "required": true
+    },
+    {
+      "defaulted": true,
+      "name": "created_at",
+      "type": "timestamp",
+      "required": true
+    }
+  ]
+}

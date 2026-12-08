@@ -32,4 +32,3 @@ FROM scratch AS auth_bayt
 COPY --from=auth_bayt_ctxs /monorepo /monorepo
 COPY --from=iris-database_bayt /monorepo /monorepo
 COPY --from=iris-migrate_bayt /monorepo /monorepo
-COPY --from=iris-airlock-upgrade_bayt /monorepo /monorepo

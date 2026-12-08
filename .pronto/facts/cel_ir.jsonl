@@ -1,0 +1,41 @@
+{"cel":"this == 'draft'"}
+{"cel":"this == 'step'"}
+{"cel":"this == 'view'"}
+{"cel":"this in ['1', '2', '3']"}
+{"cel":"this in ['all', 'recyclable', 'organic', 'eletronic', 'non_recyclable', 'trash']"}
+{"cel":"this in ['camera_bbox_center', 'camera_bbox_neck', 'camera_bbox_base', 'camera_bbox_full']"}
+{"cel":"this in ['camera_giou_center', 'camera_giou_neck', 'camera_giou_base', 'camera_giou_full']"}
+{"cel":"this in ['camera_preset_pet', 'camera_preset_organic', 'camera_preset_ewaste', 'camera_preset_ceramic', 'camera_preset_aluminum']"}
+{"cel":"this in ['cat_recyclable', 'cat_organic', 'cat_eletronic', 'cat_non_recyclable', 'cat_trash']"}
+{"cel":"this in ['center', 'neck', 'base', 'full']"}
+{"cel":"this in ['classifying', 'done', 'failed']"}
+{"cel":"this in ['discard', 'details', 'nearby']"}
+{"cel":"this in ['en', 'es', 'pt', 'ru', 'he', 'kk']"}
+{"cel":"this in ['false', 'true']"}
+{"cel":"this in ['gemini', 'openai']"}
+{"cel":"this in ['global', 'my_items']"}
+{"cel":"this in ['ready', 'segmented']"}
+{"cel":"this in ['recyclable', 'organic', 'eletronic', 'non_recyclable', 'trash']"}
+{"cel":"this in ['submitted', 'synced', 'classifying', 'classified', 'failed']"}
+{"cel":"this in ['true', 'false', 'pending', 'failed']"}
+{"cel":"this.matches('^(https://|/pictures/[0-9a-f]{64}\\\\.(jpg|png|webp)$)') && this.size() <= 2048"}
+{"cel":"this.matches('^(https://|data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$|/pictures/[0-9a-f]{64}\\.(jpg|png|webp)$)') && this.size() <= 65536"}
+{"cel":"this.matches('^(https://|data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$|/pictures/[0-9a-f]{64}\\\\.(jpg|png|webp|svg)$)') && this.size() <= 65536"}
+{"cel":"this.size() <= 160"}
+{"cel":"this.size() <= 2000"}
+{"cel":"this.size() <= 24"}
+{"cel":"this.size() <= 32"}
+{"cel":"this.size() <= 40"}
+{"cel":"this.size() <= 500"}
+{"cel":"this.size() <= 60"}
+{"cel":"this.size() <= 600"}
+{"cel":"this.size() <= 64"}
+{"cel":"this.size() <= 80"}
+{"cel":"this.size() <= 8192"}
+{"cel":"this.size() > 0"}
+{"cel":"this.size() > 0 && this.size() <= 64"}
+{"cel":"this.size() > 0 && this.size() <= 65536"}
+{"cel":"this.trim().size() > 0 && this.size() <= 120"}
+{"cel":"this.trim().size() > 0 && this.size() <= 160"}
+{"cel":"this.trim().size() > 0 && this.size() <= 2000"}
+{"cel":"this.trim().size() > 0 && this.size() <= 240"}

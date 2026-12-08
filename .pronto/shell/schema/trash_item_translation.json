@@ -1,0 +1,104 @@
+{
+  "durability": "live",
+  "fields": [
+    {
+      "defaulted": true,
+      "name": "id",
+      "pk": true,
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "name": "item_id",
+      "ref": "trash_item",
+      "type": "uuid",
+      "required": true
+    },
+    {
+      "enum": [
+        "en",
+        "es",
+        "pt",
+        "ru",
+        "he",
+        "kk"
+      ],
+      "name": "language",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMin": 1,
+        "sizeMax": 160
+      },
+      "name": "caption",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMin": 1,
+        "sizeMax": 2000
+      },
+      "name": "disposal_instructions",
+      "type": "string",
+      "required": true
+    },
+    {
+      "defaulted": true,
+      "name": "created_at",
+      "type": "timestamp",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 160
+      },
+      "default": "",
+      "defaulted": true,
+      "name": "object_material",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 500
+      },
+      "default": "",
+      "defaulted": true,
+      "name": "sub_classifications",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 64
+      },
+      "default": "",
+      "defaulted": true,
+      "name": "price",
+      "type": "string",
+      "required": true
+    },
+    {
+      "bounds": {
+        "sizeMax": 600
+      },
+      "default": "",
+      "defaulted": true,
+      "name": "nearby_recycling_places",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "uniques": [
+    {
+      "name": "uq_trash_item_translation_pair",
+      "cols": [
+        "item_id",
+        "language"
+      ]
+    }
+  ]
+}

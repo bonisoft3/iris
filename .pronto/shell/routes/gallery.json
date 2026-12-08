@@ -1,0 +1,44 @@
+{
+  "path": "/:shelf?",
+  "screen": "gallery",
+  "nav": {
+    "entries": [
+      {
+        "key": "tab_my_items",
+        "label": "My Items",
+        "params": {
+          "shelf": "mine"
+        }
+      },
+      {
+        "key": "nav_gallery",
+        "label": "Gallery",
+        "params": {
+          "shelf": "gallery"
+        }
+      }
+    ],
+    "key": "tab_global",
+    "label": "Explore"
+  },
+  "files": {
+    "adapters": [],
+    "handlers": [
+      "shell/handlers/gallery_view.js",
+      "shell/handlers/localize_content.js",
+      "shell/handlers/onboarding_step.js"
+    ],
+    "shared": [
+      "shell/shared/chrome.css",
+      "shell/shared/iris.css"
+    ],
+    "html": "shell/screens/gallery.html",
+    "css": "shell/screens/gallery.css"
+  },
+  "ssr": "spa",
+  "states": [
+    "loading",
+    "populated",
+    "populated-dark"
+  ]
+}

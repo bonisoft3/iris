@@ -5,7 +5,6 @@ services:
       additional_contexts:
         iris-database: service:iris-database
         iris-migrate: service:iris-migrate
-        iris-airlock-upgrade: service:iris-airlock-upgrade
       context: ".."
       dockerfile: .bayt/Dockerfile.electric
       target: electric
@@ -21,8 +20,6 @@ services:
         condition: service_healthy
         restart: true
       iris-migrate:
-        condition: service_completed_successfully
-      iris-airlock-upgrade:
         condition: service_completed_successfully
     environment:
       PORT: "3000"
@@ -52,7 +49,6 @@ services:
       additional_contexts:
         iris-database_bayt: service:iris-database_bayt
         iris-migrate_bayt: service:iris-migrate_bayt
-        iris-airlock-upgrade_bayt: service:iris-airlock-upgrade_bayt
       context: ".."
       dockerfile: .bayt/Dockerfile.electric
       target: electric_bayt
