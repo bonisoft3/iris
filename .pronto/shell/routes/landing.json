@@ -1,6 +1,7 @@
 {
   "path": "/lp",
   "screen": "landing",
+  "offlineReads": "replicated",
   "nav": {
     "label": "Iris Campaigns",
     "strip": false

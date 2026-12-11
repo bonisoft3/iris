@@ -1,6 +1,7 @@
 {
   "path": "/intro",
   "screen": "intro",
+  "offlineReads": "local",
   "nav": {
     "label": "How It Works",
     "strip": false

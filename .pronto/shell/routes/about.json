@@ -1,6 +1,7 @@
 {
   "path": "/about",
   "screen": "about",
+  "offlineReads": "local",
   "nav": {
     "key": "nav_about",
     "label": "About"

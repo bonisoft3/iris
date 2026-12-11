@@ -1,6 +1,7 @@
 {
   "path": "/:shelf?",
   "screen": "gallery",
+  "offlineReads": "replicated",
   "nav": {
     "entries": [
       {

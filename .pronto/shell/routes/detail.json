@@ -2,6 +2,7 @@
   "keep": 2,
   "path": "/images/:id",
   "screen": "detail",
+  "offlineReads": "online",
   "nav": {
     "label": "Specimen Detail"
   },

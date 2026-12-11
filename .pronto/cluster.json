@@ -60,17 +60,16 @@
     "target": "database",
     "initdb": "/docker-entrypoint-initdb.d"
   },
-  "database": "bonitao/mecha-database:0.51.0@sha256:d07c2397d48d828f73f19688ed73f7b52e08c240959e18b8733686e6f2315cd2",
+  "database": "bonitao/mecha-database:0.55.0@sha256:a50624714daddfe552f567e2084ac7a682a3a7b8fd7731b387f6b534c7de4a0e",
   "migrations": [
     ".pronto/database/migrations/000_extensions.sql",
     ".pronto/database/migrations/001_roles.sql",
     ".pronto/database/migrations/002_grants.sql",
-    ".pronto/database/migrations/004_types.sql",
-    ".pronto/database/migrations/007_txid.sql",
-    ".pronto/database/migrations/805_type_aggregates.sql",
     "services/database/sql/003_rls.sql",
+    ".pronto/database/migrations/004_types.sql",
     "services/database/baseline/005_create_tables.sql",
     "services/database/baseline/006_policies.sql",
+    ".pronto/database/migrations/007_txid.sql",
     "services/database/baseline/008_publication.sql",
     "services/database/baseline/010_machines.sql",
     "services/database/sql/013_me_provision.sql",
@@ -79,7 +78,8 @@
     "services/database/sql/016_translate_item.sql",
     "services/database/sql/017_owner_writes.sql",
     "services/database/sql/018_me_readonly.sql",
-    "services/database/sql/020_demo_items.sql"
+    "services/database/sql/020_demo_items.sql",
+    ".pronto/database/migrations/805_type_aggregates.sql"
   ],
   "server": true,
   "steps": {

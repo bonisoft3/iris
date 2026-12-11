@@ -1,6 +1,7 @@
 {
   "path": "/camera",
   "screen": "camera",
+  "offlineReads": "replicated",
   "nav": {
     "key": "nav_camera",
     "label": "Scan Item"

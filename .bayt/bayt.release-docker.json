@@ -5,7 +5,7 @@
     "manual": true,
     "build": {
       "additional_contexts": {
-        "libraries_mecha-extensions-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-extensions:0.51.0@sha256:2b691abb92b3c6d3b42614e545c651e1f9e94294a0201b5f3bc25112f875b067}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-extensions-image}"
+        "libraries_mecha-extensions-image": "${MONOREPO_COMPOSE_MODE:-docker-image://bonitao/mecha-extensions:0.55.0@sha256:2b691abb92b3c6d3b42614e545c651e1f9e94294a0201b5f3bc25112f875b067}${MONOREPO_COMPOSE_MODE:+:libraries_mecha-extensions-image}"
       },
       "secrets": [],
       "args": {
@@ -628,12 +628,11 @@
           ".pronto/database/migrations/000_extensions.sql",
           ".pronto/database/migrations/001_roles.sql",
           ".pronto/database/migrations/002_grants.sql",
-          ".pronto/database/migrations/004_types.sql",
-          ".pronto/database/migrations/007_txid.sql",
-          ".pronto/database/migrations/805_type_aggregates.sql",
           "services/database/sql/003_rls.sql",
+          ".pronto/database/migrations/004_types.sql",
           "services/database/baseline/005_create_tables.sql",
           "services/database/baseline/006_policies.sql",
+          ".pronto/database/migrations/007_txid.sql",
           "services/database/baseline/008_publication.sql",
           "services/database/baseline/010_machines.sql",
           "services/database/sql/013_me_provision.sql",
@@ -643,6 +642,7 @@
           "services/database/sql/017_owner_writes.sql",
           "services/database/sql/018_me_readonly.sql",
           "services/database/sql/020_demo_items.sql",
+          ".pronto/database/migrations/805_type_aggregates.sql",
           ".pronto/docker/Caddyfile"
         ],
         "exclude": []
@@ -665,12 +665,11 @@
               ".pronto/database/migrations/000_extensions.sql",
               ".pronto/database/migrations/001_roles.sql",
               ".pronto/database/migrations/002_grants.sql",
-              ".pronto/database/migrations/004_types.sql",
-              ".pronto/database/migrations/007_txid.sql",
-              ".pronto/database/migrations/805_type_aggregates.sql",
               "services/database/sql/003_rls.sql",
+              ".pronto/database/migrations/004_types.sql",
               "services/database/baseline/005_create_tables.sql",
               "services/database/baseline/006_policies.sql",
+              ".pronto/database/migrations/007_txid.sql",
               "services/database/baseline/008_publication.sql",
               "services/database/baseline/010_machines.sql",
               "services/database/sql/013_me_provision.sql",
@@ -679,7 +678,8 @@
               "services/database/sql/016_translate_item.sql",
               "services/database/sql/017_owner_writes.sql",
               "services/database/sql/018_me_readonly.sql",
-              "services/database/sql/020_demo_items.sql"
+              "services/database/sql/020_demo_items.sql",
+              ".pronto/database/migrations/805_type_aggregates.sql"
             ],
             "exclude": []
           }
