@@ -8,6 +8,10 @@ includes:
     taskfile: ./Taskfile.ci-ledger.yaml
     dir: ../
     optional: true
+  ci-mecha-native:
+    taskfile: ./Taskfile.ci-mecha-native.yaml
+    dir: ../
+    optional: true
   ci-replay:
     taskfile: ./Taskfile.ci-replay.yaml
     dir: ../

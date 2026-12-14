@@ -47,6 +47,7 @@ services:
         iris-ci-visual_bayt: service:iris-ci-visual_bayt
         iris-ci-replay_srcs: service:iris-ci-replay_srcs
         iris-ci-replay_bayt: service:iris-ci-replay_bayt
+        iris-ci-mecha-native_bayt: service:iris-ci-mecha-native_bayt
         iris-ci-ledger_bayt: service:iris-ci-ledger_bayt
         iris-integrate_srcs: service:iris-integrate_srcs
         iris-caddy_srcs: service:iris-caddy_srcs
@@ -58,6 +59,7 @@ services:
         iris-auth_srcs: service:iris-auth_srcs
         iris-airlock-mesh_srcs: service:iris-airlock-mesh_srcs
         iris-setup_srcs: service:iris-setup_srcs
+        iris-check-mecha-native_srcs: service:iris-check-mecha-native_srcs
         iris-check-ledger_srcs: service:iris-check-ledger_srcs
         bayt: >-
           ${BAYT_RUNTIME:-docker-image://bonitao/bayt-runtime:1.7.0@sha256:1b79d641cfd960fd5a078a621e7d9c163c1dc0c44ebab3b9a37d75afcd76b9f8}
@@ -178,6 +180,7 @@ services:
       additional_contexts:
         iris-ci-visual_bayt: service:iris-ci-visual_bayt
         iris-ci-replay_bayt: service:iris-ci-replay_bayt
+        iris-ci-mecha-native_bayt: service:iris-ci-mecha-native_bayt
         iris-ci-ledger_bayt: service:iris-ci-ledger_bayt
         iris-integrate_bayt: service:iris-integrate_bayt
         iris-caddy_bayt: service:iris-caddy_bayt
@@ -189,6 +192,7 @@ services:
         iris-auth_bayt: service:iris-auth_bayt
         iris-airlock-mesh_bayt: service:iris-airlock-mesh_bayt
         iris-setup_bayt: service:iris-setup_bayt
+        iris-check-mecha-native_bayt: service:iris-check-mecha-native_bayt
         iris-check-ledger_bayt: service:iris-check-ledger_bayt
       context: ".."
       dockerfile: .bayt/Dockerfile.ci

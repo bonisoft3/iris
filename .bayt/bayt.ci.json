@@ -488,6 +488,7 @@
         "./.bayt/compose.ci.yaml",
         "./.bayt/compose.ci-visual.yaml",
         "./.bayt/compose.ci-replay.yaml",
+        "./.bayt/compose.ci-mecha-native.yaml",
         "./.bayt/compose.ci-ledger.yaml",
         "./.bayt/compose.airlock.yaml",
         "./.bayt/compose.airlock-mesh.yaml",
@@ -495,6 +496,7 @@
         "./.bayt/compose.build.yaml",
         "./.bayt/compose.caddy.yaml",
         "./.bayt/compose.check-ledger.yaml",
+        "./.bayt/compose.check-mecha-native.yaml",
         "./.bayt/compose.clock.yaml",
         "./.bayt/compose.crud.yaml",
         "./.bayt/compose.database.yaml",
@@ -539,6 +541,7 @@
         "./.bayt/compose.ci.yaml",
         "./.bayt/compose.ci-visual.yaml",
         "./.bayt/compose.ci-replay.yaml",
+        "./.bayt/compose.ci-mecha-native.yaml",
         "./.bayt/compose.ci-ledger.yaml",
         "./.bayt/compose.airlock.yaml",
         "./.bayt/compose.airlock-mesh.yaml",
@@ -546,6 +549,7 @@
         "./.bayt/compose.build.yaml",
         "./.bayt/compose.caddy.yaml",
         "./.bayt/compose.check-ledger.yaml",
+        "./.bayt/compose.check-mecha-native.yaml",
         "./.bayt/compose.clock.yaml",
         "./.bayt/compose.crud.yaml",
         "./.bayt/compose.database.yaml",
@@ -583,6 +587,7 @@
       "transitiveDeps": [
         "ci-visual_srcs",
         "ci-replay_srcs",
+        "ci-mecha-native_srcs",
         "ci-ledger_srcs",
         "integrate_srcs",
         "caddy_srcs",
@@ -594,6 +599,7 @@
         "auth_srcs",
         "airlock-mesh_srcs",
         "setup_srcs",
+        "check-mecha-native_srcs",
         "check-ledger_srcs"
       ],
       "transitiveCrossDeps": [
@@ -921,6 +927,40 @@
         },
         {
           "project": "iris",
+          "name": "check-mecha-native_srcs",
+          "dir": ".",
+          "outs": {
+            "globs": [
+              "tests/**",
+              ".pronto/cluster.json",
+              ".pronto/*.json",
+              ".pronto/shell/index.json",
+              ".pronto/airlock/*.json",
+              ".pronto/database/**",
+              ".pronto/database/migrations/000_extensions.sql",
+              ".pronto/database/migrations/001_roles.sql",
+              ".pronto/database/migrations/002_grants.sql",
+              "services/database/sql/003_rls.sql",
+              ".pronto/database/migrations/004_types.sql",
+              "services/database/baseline/005_create_tables.sql",
+              "services/database/baseline/006_policies.sql",
+              ".pronto/database/migrations/007_txid.sql",
+              "services/database/baseline/008_publication.sql",
+              "services/database/baseline/010_machines.sql",
+              "services/database/sql/013_me_provision.sql",
+              "services/database/sql/014_default_privileges.sql",
+              "services/database/sql/015_classify_request.sql",
+              "services/database/sql/016_translate_item.sql",
+              "services/database/sql/017_owner_writes.sql",
+              "services/database/sql/018_me_readonly.sql",
+              "services/database/sql/020_demo_items.sql",
+              ".pronto/database/migrations/805_type_aggregates.sql"
+            ],
+            "exclude": []
+          }
+        },
+        {
+          "project": "iris",
           "name": "check-ledger_srcs",
           "dir": ".",
           "outs": {
@@ -942,6 +982,7 @@
         "./.bayt/compose.ci.yaml",
         "./.bayt/compose.ci-visual.yaml",
         "./.bayt/compose.ci-replay.yaml",
+        "./.bayt/compose.ci-mecha-native.yaml",
         "./.bayt/compose.ci-ledger.yaml",
         "./.bayt/compose.airlock.yaml",
         "./.bayt/compose.airlock-mesh.yaml",
@@ -949,6 +990,7 @@
         "./.bayt/compose.build.yaml",
         "./.bayt/compose.caddy.yaml",
         "./.bayt/compose.check-ledger.yaml",
+        "./.bayt/compose.check-mecha-native.yaml",
         "./.bayt/compose.clock.yaml",
         "./.bayt/compose.crud.yaml",
         "./.bayt/compose.database.yaml",
@@ -978,6 +1020,8 @@
     "ci-visual_bayt",
     "ci-replay_srcs",
     "ci-replay_bayt",
+    "ci-mecha-native_srcs",
+    "ci-mecha-native_bayt",
     "ci-ledger_srcs",
     "ci-ledger_bayt"
   ],
@@ -986,6 +1030,8 @@
     "ci-visual_bayt",
     "ci-replay_srcs",
     "ci-replay_bayt",
+    "ci-mecha-native_srcs",
+    "ci-mecha-native_bayt",
     "ci-ledger_srcs",
     "ci-ledger_bayt"
   ],
@@ -994,6 +1040,8 @@
     "ci-visual_bayt",
     "ci-replay_srcs",
     "ci-replay_bayt",
+    "ci-mecha-native_srcs",
+    "ci-mecha-native_bayt",
     "ci-ledger_srcs",
     "ci-ledger_bayt",
     "integrate_srcs",
@@ -1006,6 +1054,7 @@
     "auth_srcs",
     "airlock-mesh_srcs",
     "setup_srcs",
+    "check-mecha-native_srcs",
     "check-ledger_srcs"
   ],
   "transitiveCrossDeps": [],
@@ -1013,6 +1062,7 @@
     "./.bayt/compose.ci.yaml",
     "./.bayt/compose.ci-visual.yaml",
     "./.bayt/compose.ci-replay.yaml",
+    "./.bayt/compose.ci-mecha-native.yaml",
     "./.bayt/compose.ci-ledger.yaml",
     "./.bayt/compose.airlock.yaml",
     "./.bayt/compose.airlock-mesh.yaml",
@@ -1020,6 +1070,7 @@
     "./.bayt/compose.build.yaml",
     "./.bayt/compose.caddy.yaml",
     "./.bayt/compose.check-ledger.yaml",
+    "./.bayt/compose.check-mecha-native.yaml",
     "./.bayt/compose.clock.yaml",
     "./.bayt/compose.crud.yaml",
     "./.bayt/compose.database.yaml",
@@ -1106,6 +1157,32 @@
           ".bayt/Taskfile.yml",
           ".bayt/Taskfile.bayt.yml",
           ".bayt/Taskfile.ci-replay.yaml",
+          ".bayt/process-compose.yaml"
+        ],
+        "exclude": []
+      }
+    },
+    {
+      "name": "ci-mecha-native_srcs",
+      "project": "iris",
+      "dir": ".",
+      "outs": {
+        "globs": [],
+        "exclude": []
+      }
+    },
+    {
+      "name": "ci-mecha-native_bayt",
+      "project": "iris",
+      "dir": ".",
+      "outs": {
+        "globs": [
+          ".bayt/compose.ci-mecha-native.yaml",
+          ".bayt/Dockerfile.ci-mecha-native",
+          ".bayt/bayt.ci-mecha-native.json",
+          ".bayt/Taskfile.yml",
+          ".bayt/Taskfile.bayt.yml",
+          ".bayt/Taskfile.ci-mecha-native.yaml",
           ".bayt/process-compose.yaml"
         ],
         "exclude": []
@@ -1428,6 +1505,40 @@
       }
     },
     {
+      "name": "check-mecha-native_srcs",
+      "project": "iris",
+      "dir": ".",
+      "outs": {
+        "globs": [
+          "tests/**",
+          ".pronto/cluster.json",
+          ".pronto/*.json",
+          ".pronto/shell/index.json",
+          ".pronto/airlock/*.json",
+          ".pronto/database/**",
+          ".pronto/database/migrations/000_extensions.sql",
+          ".pronto/database/migrations/001_roles.sql",
+          ".pronto/database/migrations/002_grants.sql",
+          "services/database/sql/003_rls.sql",
+          ".pronto/database/migrations/004_types.sql",
+          "services/database/baseline/005_create_tables.sql",
+          "services/database/baseline/006_policies.sql",
+          ".pronto/database/migrations/007_txid.sql",
+          "services/database/baseline/008_publication.sql",
+          "services/database/baseline/010_machines.sql",
+          "services/database/sql/013_me_provision.sql",
+          "services/database/sql/014_default_privileges.sql",
+          "services/database/sql/015_classify_request.sql",
+          "services/database/sql/016_translate_item.sql",
+          "services/database/sql/017_owner_writes.sql",
+          "services/database/sql/018_me_readonly.sql",
+          "services/database/sql/020_demo_items.sql",
+          ".pronto/database/migrations/805_type_aggregates.sql"
+        ],
+        "exclude": []
+      }
+    },
+    {
       "name": "check-ledger_srcs",
       "project": "iris",
       "dir": ".",
@@ -1451,7 +1562,7 @@
         "defaultExclude": null
       },
       "name": "builtin",
-      "do": "set -eu\nexport DOCKER_HOST_TCP=\"$DOCKER_HOST\"\nexport DEPOT_DISABLE_OTEL=1\ndocker compose --profile '*' config -o /tmp/ci-compose.yaml\ndocker buildx bake --allow=fs.read=/ -f /tmp/ci-compose.yaml --print ci-visual ci-replay ci-ledger > /tmp/ci-bake.json\nfor target in ci-visual ci-replay ci-ledger; do\n docker buildx bake -f /tmp/ci-bake.json --progress plain --set '*.output=type=cacheonly' ${SAYT_NO_CACHE:+--no-cache --set \"*.cache-from=\" --set \"*.cache-to=\"} ${SAYT_NO_CACHE_FROM:+--set \"*.cache-from=\"} ${SAYT_NO_CACHE_TO:+--set \"*.cache-to=\"} \"$target\"\ndone",
+      "do": "set -eu\nexport DOCKER_HOST_TCP=\"$DOCKER_HOST\"\nexport DEPOT_DISABLE_OTEL=1\ndocker compose --profile '*' config -o /tmp/ci-compose.yaml\ndocker buildx bake --allow=fs.read=/ -f /tmp/ci-compose.yaml --print ci-visual ci-replay ci-mecha-native ci-ledger > /tmp/ci-bake.json\nfor target in ci-visual ci-replay ci-mecha-native ci-ledger; do\n docker buildx bake -f /tmp/ci-bake.json --progress plain --set '*.output=type=cacheonly' ${SAYT_NO_CACHE:+--no-cache --set \"*.cache-from=\" --set \"*.cache-to=\"} ${SAYT_NO_CACHE_FROM:+--set \"*.cache-from=\"} ${SAYT_NO_CACHE_TO:+--set \"*.cache-to=\"} \"$target\"\ndone",
       "shell": "sh",
       "dockerfile": {
         "inject": {

@@ -46,12 +46,26 @@ services:
     profiles:
     - check-ledger
     scale: 1
+  check-mecha-native:
+    extends:
+      file: ./compose.check-mecha-native.yaml
+      service: iris-check-mecha-native
+    profiles:
+    - check-mecha-native
+    scale: 1
   ci-ledger:
     extends:
       file: ./compose.ci-ledger.yaml
       service: iris-ci-ledger
     profiles:
     - ci-ledger
+    scale: 1
+  ci-mecha-native:
+    extends:
+      file: ./compose.ci-mecha-native.yaml
+      service: iris-ci-mecha-native
+    profiles:
+    - ci-mecha-native
     scale: 1
   ci-replay:
     extends:

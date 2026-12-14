@@ -12,7 +12,11 @@ include:
   required: false
 - path: ./compose.check-ledger.yaml
   required: false
+- path: ./compose.check-mecha-native.yaml
+  required: false
 - path: ./compose.ci-ledger.yaml
+  required: false
+- path: ./compose.ci-mecha-native.yaml
   required: false
 - path: ./compose.ci-replay.yaml
   required: false

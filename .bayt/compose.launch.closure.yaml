@@ -38,6 +38,8 @@ include:
   required: false
 - path: .././.bayt/compose.ticker.yaml
   required: false
+- path: .././.bayt/compose.check-mecha-native.yaml
+  required: false
 - path: .././.bayt/compose.ci-replay.yaml
   required: false
 - path: .././.bayt/compose.integrate.yaml
