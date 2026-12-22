@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "kind": "row",
+      "name": "ClassifyJobMachine",
+      "path": ".pronto/verification/row/ClassifyJobMachine.json"
+    },
+    {
+      "kind": "screen",
+      "name": "about",
+      "path": ".pronto/shell/routes/about.json"
+    },
+    {
+      "kind": "screen",
+      "name": "camera",
+      "path": ".pronto/shell/routes/camera.json"
+    },
+    {
+      "kind": "screen",
+      "name": "detail",
+      "path": ".pronto/shell/routes/detail.json"
+    },
+    {
+      "kind": "screen",
+      "name": "gallery",
+      "path": ".pronto/shell/routes/gallery.json"
+    },
+    {
+      "kind": "screen",
+      "name": "intro",
+      "path": ".pronto/shell/routes/intro.json"
+    },
+    {
+      "kind": "screen",
+      "name": "landing",
+      "path": ".pronto/shell/routes/landing.json"
+    }
+  ]
+}

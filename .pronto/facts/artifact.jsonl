@@ -1,6 +1,6 @@
-{"path":"program.cue","sha256":"e95ac9d7b72942f3780c0fd2d66b3d245909972bc369831f9c6f943a30585c01","derived":false}
+{"path":"program.cue","sha256":"e60f40878ee2eb2a7e538c58c1a7bb4a62f6817443b56eaf52d03134ce24258f","derived":false}
 {"path":"DESIGN.md","sha256":"d37d503b85a9c2a7fb8930e8679d3c6bedd0e1ecf1f5ee36a3b8090f8ba5fae2","derived":false}
-{"path":"ir.html","sha256":"c0b36a8d75d2090a6988cdb7a083b0cc4a9b789fd125882c225df22692d59979","derived":false}
+{"path":"ir.html","sha256":"1744d510ca0fcb2a4e5c06abcaadff6572ca488059fe5b40b422d983f76b8840","derived":false}
 {"path":"acceptance.md","sha256":"29aad532469e51d7bcd00673e66dc58af2cb34009090388ccdb1da66cc3755ce","derived":false}
 {"path":".pronto/cel.json","sha256":"33e03a7a98b240535d824d48fd14003471f7b47dd260e100672d0cf1d59b272d","derived":true}
 {"path":"program_cel.cue","sha256":"5b69cd718be864f7f6164e88ff06ac813101849a321a928fbb89e862e865dd7f","derived":true}

@@ -2,6 +2,7 @@
 // exercises first-visit onboarding walkthrough on /, gallery workspace tabs/search/category
 // filters/specimen preview, /intro stepper, /lp campaign showcase, /about overview and
 // campaign links, /camera lens mount and AI model selector, and all five pure Jessie handlers.
+import { appSuite } from "@bonisoft3/mecha/packages/machine-test/battery-deno.ts";
 import { assert, mountApp, type Row, textOf } from "@bonisoft3/omnishell/test/screen-harness.ts";
 
 // The assertions below state a leaf's world and its event side by side; the
@@ -169,8 +170,10 @@ const mount = (screen: string, tables: Record<string, Row[]>, params?: Record<st
     tables,
     cluster: { me: ME },
   });
+const suite = appSuite("iris", APP);
+const screens = suite({ id: "screens", host: "omnishell-dom" });
 const test = (name: string, fn: () => Promise<void>) =>
-  Deno.test({ name, sanitizeOps: false, sanitizeResources: false, fn });
+  screens({ name, sanitizeOps: false, sanitizeResources: false, fn });
 
 // accept-first-visit-intro
 test("first-time visit on gallery displays the 3-step Como Funciona walkthrough and persists visited=true on completion", async () => {
@@ -633,7 +636,8 @@ test("all five pure Jessie handlers fold valid and unknown events deterministica
   );
 });
 
-Deno.test("classify-waste effect preserves vision evidence and fails loudly on malformed or incomplete responses", async () => {
+const effect = suite({ id: "classify-waste", host: "deno" });
+effect("classify-waste effect preserves vision evidence and fails loudly on malformed or incomplete responses", async () => {
   const { issue } = await import("../effects/classify-waste.js");
   const photo = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
 

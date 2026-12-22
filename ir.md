@@ -3593,7 +3593,7 @@ Verdict: **approved**. Turn 21's mounted screen pose and pure Jessie handler uni
 
  
 
-Verdict: **approved**. `#decision-driver` is declared in both `ir.html` and `program.cue`, and `loop.surface.checks.screens` wires `tests/screens.test.ts` through `pronto.#Harness` to exercise mounted screen poses over all 16 entities, pure Jessie handler folds across all seven handlers (including the 80-character `GalleryView.query` cap and stale `LocalizedItem` eviction), `AppUser` profile save state transitions, and two-tap `<details>` destructive disclosures.
+Verdict: **approved**. `#decision-driver` is declared in both `ir.html` and `program.cue`, and `loop.surface.checks.screens` wires `tests/screens.test.ts` through `pronto.#MachineBattery` to exercise mounted screen poses over all 16 entities, pure Jessie handler folds across all seven handlers (including the 80-character `GalleryView.query` cap and stale `LocalizedItem` eviction), `AppUser` profile save state transitions, and two-tap `<details>` destructive disclosures.
 
  <a id="review-turn-21-engineer"></a><!-- data-kind="review" -->
 

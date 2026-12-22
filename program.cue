@@ -889,10 +889,16 @@ loop:     (pronto.#DefaultLoop & {"code": code, "cluster": cluster, "terminal": 
 build:    (pronto.#DefaultBuild & {"code": code, "loop": loop, "cluster": cluster, "terminal": terminal}).out
 out:      pronto.#emit & {"code": code, "cluster": cluster, "terminal": terminal, "loop": loop, "build": build}
 
+_screensBattery: pronto.#MachineBattery
+loop: surface: sayYaml: say: setup: rulemap: "screens-battery": {
+	priority: 3
+	cmds: [{do: "\(_screensBattery.rule); deno cache \(_screensBattery.flags) tests/screens.test.ts"}]
+}
+
 loop: surface: checks: "screens": {
 	verb: "test"
 	cmds: [
-		"\(pronto.#Harness.rule); deno test \(pronto.#Harness.flags) --no-check --allow-env --allow-read tests/screens.test.ts",
+		"\(_screensBattery.rule); \(pronto.#DenoGate) test test \(_screensBattery.flags) --no-check tests/screens.test.ts",
 	]
 	note: "mounted screen poses over posed rows, first-time visit onboarding walkthrough, and pure Jessie handler folds across all five handlers"
 }
@@ -922,9 +928,11 @@ loop: surface: checks: "pictures": {
 }
 
 build: checks: "ledger": {
+	srcs:     ["tests/ledger.ts"]
 	priority: 1
+	seeded:   false
 	cmds: [
-		"\(pronto.#Harness.check); deno test \(pronto.#Harness.flags) --allow-env --allow-read --allow-net --unsafely-ignore-certificate-errors=caddy,localhost,127.0.0.1 tests/ledger.ts",
+		"\(pronto.#ScreenBattery.check); deno test \(pronto.#ScreenBattery.flags) --allow-env --allow-read --allow-net --unsafely-ignore-certificate-errors=caddy,localhost,127.0.0.1 tests/ledger.ts",
 	]
 	note: "multi-session guest RLS, forged-write refusal, synchronous classification and translation triggers, and request_id idempotency"
 }

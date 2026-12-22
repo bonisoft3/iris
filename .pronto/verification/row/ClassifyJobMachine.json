@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "kind": "row",
+  "name": "ClassifyJobMachine",
+  "declaration": {
+    "name": "ClassifyJobMachine",
+    "ir": "ClassifyJobMachine",
+    "entity": "ClassifyJob",
+    "guards": {},
+    "level": "external",
+    "hatches": [],
+    "field": "status",
+    "initial": "classifying",
+    "states": {
+      "classifying": {
+        "invoke": {
+          "src": "classify-waste",
+          "onDone": {
+            "target": "done",
+            "actions": [
+              {
+                "assign": {
+                  "result_json": {
+                    "raw": "COALESCE(outcome->'data'->>'result_json', '')"
+                  }
+                }
+              }
+            ]
+          },
+          "onError": {
+            "target": "failed",
+            "actions": [
+              {
+                "assign": {
+                  "result_json": {
+                    "raw": "COALESCE(outcome->>'kind', 'failed')"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "done": {
+        "type": "final"
+      },
+      "failed": {
+        "type": "final"
+      }
+    }
+  }
+}

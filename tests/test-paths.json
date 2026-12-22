@@ -1,0 +1,10 @@
+{
+  "battery": [
+    "screens.test.ts"
+  ],
+  "hatches": {
+    "appearance.test.ts": "Audits static stylesheets and storyboard coverage.",
+    "catalogues.test.ts": "Checks static translations and catalogue structure.",
+    "pictures.test.ts": "Verifies the shipped image files against their manifest and content hashes."
+  }
+}
